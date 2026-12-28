@@ -28,7 +28,7 @@ El plan gratuito no aparece entre los que tienen copias automáticas. La directi
 4. Cambia las variables de Vercel por las del proyecto nuevo y publica otra vez.
 5. Asigna de nuevo a la directiva.
 
-Las cuentas no se recuperan: cada persona vuelve a entrar con su correo. Las reservas conservan el nombre y el teléfono, pero ya no aparecen en «Mis solicitudes».
+Las notificaciones no van en la copia: al recuperarla se crean otra vez las de los avisos publicados y lo que esté por revisar. Las cuentas no se recuperan: cada persona vuelve a entrar con su correo. Las reservas conservan el nombre y el teléfono, pero ya no aparecen en «Mis solicitudes».
 
 Ensáyalo una vez en un proyecto de prueba. Una copia que nunca se ha recuperado es solo una esperanza.
 

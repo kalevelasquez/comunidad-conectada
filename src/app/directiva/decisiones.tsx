@@ -15,11 +15,11 @@ type Props = {
 };
 
 export function BotonAccion({
-  id, descripcion, quedarse, accion, variante, children,
-}: Props & { accion: Accion; variante: "principal" | "secundario"; children: string }) {
+  id, descripcion, quedarse, accion, variante, idFormulario, children,
+}: Props & { accion: Accion; variante: "principal" | "secundario"; idFormulario?: string; children: string }) {
   const [estado, enviar, enviando] = useActionState(accion, {});
   return (
-    <form action={enviar} className="grid content-start gap-3">
+    <form id={idFormulario} action={enviar} className="grid content-start gap-3">
       <input type="hidden" name="id" value={id} />
       {quedarse ? <input type="hidden" name="quedarse" value="si" /> : null}
       <Boton type="submit" variante={variante} disabled={enviando} aria-label={`${children}: ${descripcion}`}>
@@ -40,8 +40,15 @@ export const Quitar = (props: Props) => (
 
 /** Rechazar abre el motivo antes de enviar. Al lado puede ir «Aprobar». */
 export function Revisar({
-  id, descripcion, conAprobar, notaInicial = "", quedarse, alAprobar = aprobar, alRechazar = rechazar,
-}: Props & { conAprobar?: boolean; notaInicial?: string; alAprobar?: Accion; alRechazar?: Accion }) {
+  id, descripcion, conAprobar, notaInicial = "", quedarse, alAprobar = aprobar, alRechazar = rechazar, idFormulario,
+}: Props & {
+  conAprobar?: boolean;
+  notaInicial?: string;
+  alAprobar?: Accion;
+  alRechazar?: Accion;
+  /** Para que una casilla de afuera viaje con «Aprobar». */
+  idFormulario?: string;
+}) {
   const [rechazando, setRechazando] = useState(false);
   const [nota, setNota] = useState(notaInicial);
   const [estado, enviar, enviando] = useActionState(alRechazar, {});
@@ -54,7 +61,7 @@ export function Revisar({
           Rechazar
         </Boton>
         {conAprobar ? (
-          <BotonAccion id={id} descripcion={descripcion} accion={alAprobar} variante="principal">
+          <BotonAccion id={id} descripcion={descripcion} accion={alAprobar} variante="principal" idFormulario={idFormulario}>
             Aprobar
           </BotonAccion>
         ) : null}

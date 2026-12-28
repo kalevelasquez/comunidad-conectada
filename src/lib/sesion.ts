@@ -14,7 +14,7 @@ export const obtenerPerfil = cache(async () => {
 
   const { data: perfil, error } = await supabase
     .from("perfiles")
-    .select("id, nombre, telefono, rol, acepto_datos_en")
+    .select("id, nombre, telefono, rol, acepto_datos_en, creado_en")
     .eq("id", data.claims.sub)
     .maybeSingle();
   if (error) throw new Error(`No se pudo leer el perfil: ${error.message}`);

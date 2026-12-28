@@ -4,6 +4,7 @@ import { Cargando } from "@/components/cargando";
 import { Ayuda } from "@/components/ayuda";
 import { BotonEnlace } from "@/components/boton";
 import { Estado } from "@/components/estado";
+import { FranjaUrgente } from "@/components/franja-urgente";
 import { Paisaje } from "@/components/paisaje";
 import { Tarjeta } from "@/components/tarjeta";
 import { TarjetaEvento } from "@/components/tarjeta-evento";
@@ -67,20 +68,38 @@ function Portada({ titulo, texto, cargando, children }: { titulo: string; texto:
 }
 
 async function CanchaHoy() {
-  const { dias } = await cargarCalendario({});
+  // Llegan juntos para que la franja no empuje la portada cuando ya se está leyendo.
+  const [{ dias }, urgentes] = await Promise.all([cargarCalendario({}), avisosUrgentes()]);
   const { titulo, texto } = resumenDeHoy(dias);
   return (
-    <Portada titulo={titulo} texto={texto}>
-      <section className="relative mx-10 -mt-14 hidden rounded-tarjeta bg-blanco p-6.5 shadow-tarjeta lg:block">
-        <h2 className="mb-3 text-subtitulo">La cancha hoy</h2>
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
-          {dias[0].horas.map((hora) => (
-            <HoraDeHoy key={hora.franja} hora={hora} />
-          ))}
-        </ul>
-      </section>
-    </Portada>
+    <>
+      <FranjaUrgente avisos={urgentes} />
+      <Portada titulo={titulo} texto={texto}>
+        <section className="relative mx-10 -mt-14 hidden rounded-tarjeta bg-blanco p-6.5 shadow-tarjeta lg:block">
+          <h2 className="mb-3 text-subtitulo">La cancha hoy</h2>
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
+            {dias[0].horas.map((hora) => (
+              <HoraDeHoy key={hora.franja} hora={hora} />
+            ))}
+          </ul>
+        </section>
+      </Portada>
+    </>
   );
+}
+
+async function avisosUrgentes() {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("avisos")
+    .select("id, titulo")
+    .eq("estado", "aprobado")
+    .eq("urgente", true)
+    .gte("vence_el", enElSalvador(new Date()).dia)
+    .order("creado_en", { ascending: false })
+    .limit(3);
+  if (error) throw new Error(`No se pudieron leer los avisos urgentes: ${error.message}`);
+  return data;
 }
 
 function HoraDeHoy({ hora }: { hora: Hora }) {

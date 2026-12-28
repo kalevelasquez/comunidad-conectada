@@ -25,7 +25,7 @@ async function Contenido() {
     <Tarjeta>
       <ReiniciarAlSalir>
         <FormularioAviso
-          inicial={{ categoria: "", titulo: "", texto: "", fecha: "", vence_el: sumarDias(hoy, 14), destacado: false }}
+          inicial={{ categoria: "", titulo: "", texto: "", fecha: "", vence_el: sumarDias(hoy, 14), destacado: false, urgente: false }}
           hoy={hoy}
           ultimoDia={sumarDias(hoy, DIAS_MAXIMOS)}
           accion={guardarAviso}

@@ -29,9 +29,10 @@ test("el menú está abajo en el teléfono y arriba en la computadora", async ({
 });
 
 test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
-  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer", "/instalar", "/privacidad"]) {
+  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer", "/instalar", "/privacidad", "/notificaciones"]) {
     await page.goto(ruta);
-    for (const enlace of await page.locator("nav a:visible, main a:not(.leaflet-control-attribution a):visible, main button:visible, main label:has(input):visible, main input:not([type=radio]):visible").all()) {
+    await expect(page.getByText(/^(Buscando|Un momento)/)).toHaveCount(0);
+    for (const enlace of await page.locator("header a:visible, main a:not(.leaflet-control-attribution a):visible, main button:visible, main label:has(input):visible, main input:not([type=radio], [type=checkbox]):visible").all()) {
       expect((await enlace.boundingBox())!.height).toBeGreaterThanOrEqual(52);
     }
   }
@@ -40,7 +41,7 @@ test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
 test("con la letra al 200 % nada se sale de la pantalla ni queda tapado", async ({ page }, info) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32 } });
-  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer", "/instalar", "/privacidad"]) {
+  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer", "/instalar", "/privacidad", "/notificaciones"]) {
     await page.goto(ruta);
     // Primero deben llegar los datos: si no, se mide una página casi vacía.
     await expect(page.getByText(/^(Buscando|Un momento)/)).toHaveCount(0);
@@ -48,7 +49,7 @@ test("con la letra al 200 % nada se sale de la pantalla ni queda tapado", async 
       letra: getComputedStyle(document.documentElement).fontSize,
       sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       // Textos más anchos que la caja que los contiene. Los de 1 px son solo para lectores de pantalla.
-      cortados: [...document.querySelectorAll("main h1, main h2, main p, main a, main label")]
+      cortados: [...document.querySelectorAll("header a, main h1, main h2, main p, main a, main label")]
         .filter((e) => e.clientWidth > 1 && e.scrollWidth > e.clientWidth && getComputedStyle(e).display !== "inline")
         .map((e) => e.textContent),
       menu: getComputedStyle(document.querySelector("nav")!).position,

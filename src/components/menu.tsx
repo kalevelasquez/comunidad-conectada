@@ -31,7 +31,7 @@ function Barra({ direccion }: { direccion: string }) {
       aria-label="Menú principal"
       className="z-10 m-2 rounded-[28px] bg-blanco p-1.5 shadow-tarjeta min-[20rem]:fixed min-[20rem]:inset-x-0 min-[20rem]:bottom-[env(safe-area-inset-bottom)] lg:static lg:m-0"
     >
-      <ul className="flex flex-wrap justify-between lg:gap-1">
+      <ul className="flex flex-wrap justify-between">
         {secciones.map((seccion) => (
           <Enlace key={seccion.ruta} {...seccion} actual={esSeccionActual(seccion.ruta, direccion)} />
         ))}
@@ -62,7 +62,7 @@ function Enlace({ ruta, nombre, icono, actual, soloComputadora }: PropsEnlace) {
       <Link
         href={ruta}
         aria-current={actual ? "page" : undefined}
-        className={`flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-boton px-1 text-nota font-bold lg:min-h-[3.375rem] lg:flex-row lg:gap-2 lg:px-3.5 lg:text-texto ${
+        className={`flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-boton px-1 text-nota font-bold lg:min-h-[3.375rem] lg:flex-row lg:gap-2 lg:px-2.5 lg:text-texto ${
           actual ? "bg-azul text-blanco" : "text-noche hover:bg-azul-claro"
         }`}
       >

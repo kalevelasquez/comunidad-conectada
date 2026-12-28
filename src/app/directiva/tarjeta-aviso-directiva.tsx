@@ -12,6 +12,7 @@ export function TarjetaAvisoDirectiva({
       <div>
         <p className="font-bold text-texto-suave">
           {estado ? a.categoria : `Aviso propuesto, ${a.categoria.toLowerCase()}`}
+          {a.urgente ? ", urgente" : ""}
           {a.destacado ? ", importante" : ""}
         </p>
         <h3 className="text-subtitulo wrap-break-word">{a.titulo}</h3>

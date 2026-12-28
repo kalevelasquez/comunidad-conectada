@@ -1,26 +1,8 @@
-import { readFileSync } from "node:fs";
 import { expect, test as limpiar } from "@playwright/test";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "../src/lib/supabase/tipos";
-import { claveLocal, sesionDirectiva, supabaseLocal } from "./apoyo";
+import { clienteDirectiva } from "./apoyo";
 
 /** Nombres que solo usan las pruebas: «Ana Prueba» o una palabra con 8 letras al azar. */
 const dePrueba = "^((Ana|Beto|Vecino) Prueba|[[:alpha:]]+ [0-9a-f]{8})$";
-
-/** La sesión de la directiva que guardó preparar.setup.ts, leída de sus cookies. */
-function clienteDirectiva() {
-  const { cookies } = JSON.parse(readFileSync(sesionDirectiva, "utf8")) as { cookies: { name: string; value: string }[] };
-  const texto = cookies
-    .filter((c) => /-auth-token(\.\d+)?$/.test(c.name))
-    .sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }))
-    .map((c) => c.value)
-    .join("");
-  const { access_token } = JSON.parse(Buffer.from(texto.replace(/^base64-/, ""), "base64url").toString());
-  return createClient<Database>(supabaseLocal, claveLocal, {
-    auth: { persistSession: false },
-    global: { headers: { Authorization: `Bearer ${access_token}` } },
-  });
-}
 
 limpiar("borra de la base local lo que crearon las pruebas", async () => {
   const cliente = clienteDirectiva();

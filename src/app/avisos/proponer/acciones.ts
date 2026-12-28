@@ -16,7 +16,7 @@ export async function proponerAviso(_anterior: EstadoFormulario, datos: FormData
   if (!perfil?.completo) redirect(enlaceEntrar("/avisos/proponer"));
 
   const supabase = await crearClienteServidor();
-  const { error } = await supabase.from("avisos").insert(aviso.data);
+  const { error } = await supabase.from("avisos").insert({ ...aviso.data, urgente: datos.get("urgente") === "si" });
   if (!error) return { listo: true };
   return { error: error.code === "P0001" ? error.message : "No pudimos enviar tu aviso. Revisa tu internet y prueba otra vez." };
 }

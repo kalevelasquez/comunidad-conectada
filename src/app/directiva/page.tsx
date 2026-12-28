@@ -3,6 +3,7 @@ import { Suspense, type ReactNode } from "react";
 import { z } from "zod";
 import { Cargando } from "@/components/cargando";
 import { BotonEnlace } from "@/components/boton";
+import { Casilla } from "@/components/casilla";
 import { Encabezado } from "@/components/encabezado";
 import { Estado } from "@/components/estado";
 import { Tarjeta } from "@/components/tarjeta";
@@ -109,7 +110,11 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
           ))}
           {avisos.map((a) => (
             <TarjetaAvisoDirectiva key={a.id} aviso={a}>
-              <Revisar id={a.id} descripcion={`Aviso, ${a.titulo}`} conAprobar alAprobar={aprobarAviso} alRechazar={rechazarAviso} />
+              {/* El vecino lo sugiere y la directiva decide. */}
+              <Casilla name="urgente" form={`aprobar-${a.id}`} defaultChecked={a.urgente}>
+                Publicar como urgente
+              </Casilla>
+              <Revisar id={a.id} descripcion={`Aviso, ${a.titulo}`} conAprobar alAprobar={aprobarAviso} alRechazar={rechazarAviso} idFormulario={`aprobar-${a.id}`} />
             </TarjetaAvisoDirectiva>
           ))}
           {lugares.map((l) => (

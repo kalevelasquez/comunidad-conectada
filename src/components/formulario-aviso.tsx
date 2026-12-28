@@ -6,6 +6,7 @@ import { categorias, type DatosAviso, type EstadoFormulario } from "@/lib/avisos
 import { AreaTexto } from "./area-texto";
 import { Boton } from "./boton";
 import { Campo } from "./campo";
+import { Casilla } from "./casilla";
 import { MensajeError } from "./mensaje";
 import { Opcion } from "./opcion";
 
@@ -67,11 +68,13 @@ export function FormularioAviso(props: Props) {
         <Campo name="fecha" type="date" etiqueta="¿Qué día ocurre?" ayuda="Déjalo vacío si no tiene un día." min={hoy} value={datos.fecha} onChange={(e) => cambiar({ fecha: e.target.value })} error={errores.fecha} />
         <Campo name="vence_el" type="date" etiqueta="¿Hasta qué día se publica?" ayuda="Después se quita solo." min={hoy} max={ultimoDia} value={datos.vence_el} onChange={(e) => cambiar({ vence_el: e.target.value })} error={errores.vence_el} />
       </div>
+      <Casilla name="urgente" checked={datos.urgente} onChange={(e) => cambiar({ urgente: e.target.checked })}>
+        Es urgente. Solo si los vecinos deben saberlo hoy, como un corte de luz.
+      </Casilla>
       {conDestacado ? (
-        <label className="flex min-h-15 cursor-pointer items-center gap-3.5 rounded-boton border-2 border-borde px-4 py-3">
-          <input type="checkbox" name="destacado" value="si" checked={datos.destacado} onChange={(e) => cambiar({ destacado: e.target.checked })} className="size-7 shrink-0 accent-azul" />
+        <Casilla name="destacado" checked={datos.destacado} onChange={(e) => cambiar({ destacado: e.target.checked })}>
           Es un aviso importante. Sale primero y en amarillo.
-        </label>
+        </Casilla>
       ) : null}
       <MensajeError>{estado.error ?? (estado.errores ? "Revisa lo que está marcado en rojo." : null)}</MensajeError>
       <Boton type="submit" disabled={enviando || estado.listo}>

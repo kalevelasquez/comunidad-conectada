@@ -11,7 +11,7 @@ Este manual explica cómo atender Comunidad Conectada. No necesitas saber de com
 | Cada mes | Descargar la copia de seguridad y el reporte. |
 | Cuando cambie la directiva | Dar acceso a quienes llegan y quitarlo a quienes se van. |
 
-La aplicación **no avisa** cuando llega una solicitud. Pónganse de acuerdo en quién revisa cada día.
+La campana de **«Notificaciones»**, arriba en todas las páginas, muestra un número cuando hay algo nuevo. Pero solo se ve **con la aplicación abierta**: no llega ningún mensaje al teléfono. Pónganse de acuerdo en quién revisa cada día.
 
 ## Entrar al panel
 1. Abre la aplicación y toca «Soy de la directiva», al final del inicio. En computadora también está arriba: «Directiva».
@@ -31,7 +31,7 @@ En el panel verás cada solicitud con el nombre y el teléfono de quien la envi�
 
 Mientras no respondas, esa hora queda apartada y nadie más puede pedirla. Por eso conviene contestar pronto. Cada vecino puede tener 2 solicitudes de cancha en espera.
 
-La persona tampoco recibe un mensaje con la respuesta. Si es urgente, llámala.
+La persona ve la respuesta en su campana la próxima vez que abra la aplicación. Si no puede esperar, llámala.
 
 ## La cancha
 
@@ -49,6 +49,7 @@ Toca «Administrar avisos».
 - «Publicar un aviso»: escribe un título corto. En el texto, pon la hora y el lugar.
 - «¿Hasta qué día se publica?»: después de ese día, el aviso se quita solo.
 - «Es un aviso importante»: sale primero y en amarillo. Úsalo poco, para que la gente le haga caso.
+- «Es urgente»: sale en una franja roja en el inicio. Úsalo solo si los vecinos deben saberlo hoy, como un corte de luz. Un vecino puede sugerirlo, pero tú decides con «Publicar como urgente» antes de aprobar.
 - «Retirar»: deja de verse. Lo encuentras en «Ya no se ven» y puedes publicarlo otra vez.
 
 Antes de aprobar el aviso de un vecino, revisa que no tenga datos de otras personas.

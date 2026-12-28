@@ -2,7 +2,7 @@ import "server-only";
 import type { DatosAviso, EstadoPublicacion } from "./avisos";
 import { crearClienteServidor } from "./supabase/servidor";
 
-const columnas = "id, categoria, titulo, texto, fecha, vence_el, destacado, estado, nota_directiva, autor:perfiles(nombre, telefono)";
+const columnas = "id, categoria, titulo, texto, fecha, vence_el, destacado, urgente, estado, nota_directiva, autor:perfiles(nombre, telefono)";
 
 /** Avisos que administra la directiva, los más nuevos primero. */
 export async function avisosDirectiva(estados: EstadoPublicacion[]) {
@@ -32,4 +32,5 @@ export const datosDeAviso = (a: AvisoDirectiva): DatosAviso => ({
   fecha: a.fecha ?? "",
   vence_el: a.vence_el,
   destacado: a.destacado,
+  urgente: a.urgente,
 });

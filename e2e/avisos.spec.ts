@@ -151,7 +151,7 @@ test.describe("la directiva", () => {
     await page.getByRole("radio", { name: "Servicios" }).check({ force: true });
     await campo(page, "Título").fill(titulo);
     await campo(page, "Aviso").fill("Prueba.");
-    await page.getByRole("checkbox").check();
+    await page.getByRole("checkbox", { name: /importante/ }).check();
     await page.getByRole("button", { name: "Publicar" }).click();
     await expect(page).toHaveURL("/directiva/avisos?guardado=si");
 
@@ -163,7 +163,7 @@ test.describe("la directiva", () => {
     await page.getByRole("link", { name: "Administrar avisos" }).click();
 
     await page.getByRole("link", { name: `Cambiar: ${titulo}` }).click();
-    await expect(page.getByRole("checkbox")).toBeChecked();
+    await expect(page.getByRole("checkbox", { name: /importante/ })).toBeChecked();
     await campo(page, "Aviso").fill("Texto corregido.");
     await page.getByRole("button", { name: "Guardar los cambios" }).click();
     await expect(page).toHaveURL("/directiva/avisos?guardado=si");

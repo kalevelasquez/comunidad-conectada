@@ -44,8 +44,8 @@ cross join jsonb_populate_recordset(null::public.reservas, datos -> 'reservas') 
 left join jsonb_populate_recordset(null::public.perfiles, datos -> 'perfiles') antes on antes.id = r.usuario_id
 left join public.perfiles actual on actual.id = r.usuario_id;
 
-insert into public.avisos (id, autor_id, categoria, titulo, texto, fecha, vence_el, destacado, estado, nota_directiva, creado_en)
-select a.id, actual.id, a.categoria, a.titulo, a.texto, a.fecha, a.vence_el, a.destacado, a.estado, a.nota_directiva, a.creado_en
+insert into public.avisos (id, autor_id, categoria, titulo, texto, fecha, vence_el, destacado, urgente, estado, nota_directiva, creado_en)
+select a.id, actual.id, a.categoria, a.titulo, a.texto, a.fecha, a.vence_el, a.destacado, coalesce(a.urgente, false), a.estado, a.nota_directiva, a.creado_en
 from copia
 cross join jsonb_populate_recordset(null::public.avisos, datos -> 'avisos') a
 left join public.perfiles actual on actual.id = a.autor_id;
@@ -63,6 +63,11 @@ left join public.perfiles actual on actual.id = l.propuesto_por;
 alter table public.reservas enable trigger user;
 alter table public.avisos enable trigger user;
 alter table public.lugares enable trigger user;
+
+-- Las notificaciones no van en la copia: se crean otra vez las de lo publicado y lo pendiente.
+update public.avisos set estado = estado where estado in ('aprobado', 'pendiente') and vence_el >= public.hoy_local();
+update public.reservas set estado = estado where estado = 'pendiente' and lower(periodo) > now();
+update public.lugares set estado = estado where estado = 'pendiente';
 
 commit;
 

@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "avisos": {
                   Row: {
-                    "autor_id": string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en": string,"destacado": boolean,"estado": Database["public"]['Enums']["estado_publicacion"],"fecha": string | null,"id": string,"nota_directiva": string | null,"texto": string,"titulo": string,"vence_el": string
+                    "autor_id": string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en": string,"destacado": boolean,"estado": Database["public"]['Enums']["estado_publicacion"],"fecha": string | null,"id": string,"nota_directiva": string | null,"texto": string,"titulo": string,"urgente": boolean,"vence_el": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "autor_id"?: string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"nota_directiva"?: string | null,"texto": string,"titulo": string,"vence_el": string
+                    "autor_id"?: string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"nota_directiva"?: string | null,"texto": string,"titulo": string,"urgente"?: boolean,"vence_el": string
                   }
                   Update: {
-                    "autor_id"?: string | null,"categoria"?: Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"nota_directiva"?: string | null,"texto"?: string,"titulo"?: string,"vence_el"?: string
+                    "autor_id"?: string | null,"categoria"?: Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"nota_directiva"?: string | null,"texto"?: string,"titulo"?: string,"urgente"?: boolean,"vence_el"?: string
                   }
                   Relationships: [
                     {
@@ -91,6 +91,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"notificaciones": {
+                  Row: {
+                    "aviso_id": string | null,"clave": string,"creada_en": string,"enlace": string,"id": string,"lugar_id": string | null,"reserva_id": string | null,"texto": string,"tipo": Database["public"]['Enums']["tipo_notificacion"],"titulo": string,"urgente": boolean,"usuario_id": string | null,"vence_el": string | null,"visible": boolean,"guardar_notificacion": undefined | null
+                  }
+                  ComputedFields: "guardar_notificacion"
+                  Insert: {
+                    "aviso_id"?: string | null,"clave": string,"creada_en"?: string,"enlace": string,"id"?: string,"lugar_id"?: string | null,"reserva_id"?: string | null,"texto": string,"tipo": Database["public"]['Enums']["tipo_notificacion"],"titulo": string,"urgente"?: boolean,"usuario_id"?: string | null,"vence_el"?: string | null,"visible"?: boolean
+                  }
+                  Update: {
+                    "aviso_id"?: string | null,"clave"?: string,"creada_en"?: string,"enlace"?: string,"id"?: string,"lugar_id"?: string | null,"reserva_id"?: string | null,"texto"?: string,"tipo"?: Database["public"]['Enums']["tipo_notificacion"],"titulo"?: string,"urgente"?: boolean,"usuario_id"?: string | null,"vence_el"?: string | null,"visible"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notificaciones_aviso_id_fkey"
+      columns: ["aviso_id"]
+isOneToOne: false
+      referencedRelation: "avisos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notificaciones_lugar_id_fkey"
+      columns: ["lugar_id"]
+isOneToOne: false
+      referencedRelation: "lugares"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notificaciones_reserva_id_fkey"
+      columns: ["reserva_id"]
+isOneToOne: false
+      referencedRelation: "reservas"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notificaciones_usuario_id_fkey"
+      columns: ["usuario_id"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"perfiles": {
                   Row: {
                     "acepto_datos_en": string | null,"creado_en": string,"id": string,"nombre": string,"rol": Database["public"]['Enums']["rol_usuario"],"telefono": string
@@ -104,6 +142,26 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"preferencias": {
+                  Row: {
+                    "notificaciones_vistas_en": string,"usuario_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "notificaciones_vistas_en": string,"usuario_id": string
+                  }
+                  Update: {
+                    "notificaciones_vistas_en"?: string,"usuario_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "preferencias_usuario_id_fkey"
+      columns: ["usuario_id"]
+isOneToOne: true
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"reservas": {
                   Row: {
@@ -143,8 +201,17 @@ isOneToOne: false
 "cancelar_reserva":
 { Args: { "reserva": string }; Returns: undefined
                            },
+"contar_no_vistas":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"describir_hora":
+{ Args: { "momento": string }; Returns: string
+                           },
 "es_directiva":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"guardar_notificacion":
+{ Args: { "n": Omit<Database["public"]['Tables']["notificaciones"]['Row'], Database["public"]['Tables']["notificaciones"]['ComputedFields']> }; Returns: undefined
                            },
 "guardar_perfil":
 { Args: { "acepta": boolean,"nuevo_nombre": string,"nuevo_telefono": string }; Returns: undefined
@@ -157,12 +224,15 @@ isOneToOne: false
 "hoy_local":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"marcar_vistas":
+{ Args: { "hasta": string }; Returns: undefined
+                           },
 "perfil_completo":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            }
           }
           Enums: {
-            "categoria_aviso": "Servicios"|"Comunidad"|"Ventas","estado_publicacion": "pendiente"|"aprobado"|"rechazado"|"retirado","estado_reserva": "pendiente"|"aprobada"|"rechazada"|"cancelada","motivo_reserva": "Partido"|"Entreno"|"Torneo"|"Evento comunal"|"Mantenimiento","rol_usuario": "vecino"|"directiva","tipo_evento": "Partido"|"Actividad","tipo_lugar": "negocio"|"punto"
+            "categoria_aviso": "Servicios"|"Comunidad"|"Ventas","estado_publicacion": "pendiente"|"aprobado"|"rechazado"|"retirado","estado_reserva": "pendiente"|"aprobada"|"rechazada"|"cancelada","motivo_reserva": "Partido"|"Entreno"|"Torneo"|"Evento comunal"|"Mantenimiento","rol_usuario": "vecino"|"directiva","tipo_evento": "Partido"|"Actividad","tipo_lugar": "negocio"|"punto","tipo_notificacion": "aviso"|"respuesta"|"revision"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -282,7 +352,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "categoria_aviso": ["Servicios", "Comunidad", "Ventas"],"estado_publicacion": ["pendiente", "aprobado", "rechazado", "retirado"],"estado_reserva": ["pendiente", "aprobada", "rechazada", "cancelada"],"motivo_reserva": ["Partido", "Entreno", "Torneo", "Evento comunal", "Mantenimiento"],"rol_usuario": ["vecino", "directiva"],"tipo_evento": ["Partido", "Actividad"],"tipo_lugar": ["negocio", "punto"]
+            "categoria_aviso": ["Servicios", "Comunidad", "Ventas"],"estado_publicacion": ["pendiente", "aprobado", "rechazado", "retirado"],"estado_reserva": ["pendiente", "aprobada", "rechazada", "cancelada"],"motivo_reserva": ["Partido", "Entreno", "Torneo", "Evento comunal", "Mantenimiento"],"rol_usuario": ["vecino", "directiva"],"tipo_evento": ["Partido", "Actividad"],"tipo_lugar": ["negocio", "punto"],"tipo_notificacion": ["aviso", "respuesta", "revision"]
           }
         }
 } as const

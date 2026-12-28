@@ -36,7 +36,7 @@ export default function PaginaPrivacidad() {
           <p>Si tocas «Cómo llegar», se abre Google Maps con sus propias reglas.</p>
         </Parte>
         <Parte titulo="Lo que queda en tu teléfono">
-          <p>Lo necesario para que no tengas que entrar cada vez, y una copia de los avisos, los eventos y la lista de lugares para verlos sin internet.</p>
+          <p>Lo necesario para que no tengas que entrar cada vez, y una copia de los avisos, los eventos y la lista de lugares para verlos sin internet. Si no tienes cuenta, también hasta dónde leíste las notificaciones.</p>
         </Parte>
         <Parte titulo="Tus derechos">
           <p>Puedes corregir tu nombre y tu teléfono en «Mi cuenta». También puedes pedirle a la directiva que te diga qué datos tuyos tiene o que borre tu cuenta.</p>

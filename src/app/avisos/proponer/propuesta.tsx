@@ -8,7 +8,7 @@ import { proponerAviso } from "./acciones";
 const borrador = crearBorrador<DatosAviso>("borrador-aviso");
 
 export default function Propuesta({ hoy, ultimoDia, venceEl }: { hoy: string; ultimoDia: string; venceEl: string }) {
-  const vacio: DatosAviso = { categoria: "", titulo: "", texto: "", fecha: "", vence_el: venceEl, destacado: false };
+  const vacio: DatosAviso = { categoria: "", titulo: "", texto: "", fecha: "", vence_el: venceEl, destacado: false, urgente: false };
   return (
     <FormularioAviso
       inicial={{ ...vacio, ...borrador.leer() }}
