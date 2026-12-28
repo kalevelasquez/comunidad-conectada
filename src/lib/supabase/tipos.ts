@@ -25,19 +25,45 @@ export type Database = {
           Tables: {
             "avisos": {
                   Row: {
-                    "autor_id": string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en": string,"destacado": boolean,"estado": Database["public"]['Enums']["estado_publicacion"],"fecha": string | null,"id": string,"nota_directiva": string | null,"texto": string,"titulo": string,"urgente": boolean,"vence_el": string
+                    "autor_id": string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en": string,"destacado": boolean,"enviar_correo": boolean,"estado": Database["public"]['Enums']["estado_publicacion"],"fecha": string | null,"id": string,"nota_directiva": string | null,"texto": string,"titulo": string,"urgente": boolean,"vence_el": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "autor_id"?: string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"nota_directiva"?: string | null,"texto": string,"titulo": string,"urgente"?: boolean,"vence_el": string
+                    "autor_id"?: string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"enviar_correo"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"nota_directiva"?: string | null,"texto": string,"titulo": string,"urgente"?: boolean,"vence_el": string
                   }
                   Update: {
-                    "autor_id"?: string | null,"categoria"?: Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"nota_directiva"?: string | null,"texto"?: string,"titulo"?: string,"urgente"?: boolean,"vence_el"?: string
+                    "autor_id"?: string | null,"categoria"?: Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"enviar_correo"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"nota_directiva"?: string | null,"texto"?: string,"titulo"?: string,"urgente"?: boolean,"vence_el"?: string
                   }
                   Relationships: [
                     {
       foreignKeyName: "avisos_autor_id_fkey"
       columns: ["autor_id"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"correos": {
+                  Row: {
+                    "enviado_en": string | null,"enviar_desde": string,"error": string | null,"estado": Database["public"]['Enums']["estado_correo"],"id": number,"intentos": number,"notificacion_id": string,"tomado_en": string | null,"usuario_id": string,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "enviado_en"?: string | null,"enviar_desde": string,"error"?: string | null,"estado"?: Database["public"]['Enums']["estado_correo"],"id"?: never,"intentos"?: number,"notificacion_id": string,"tomado_en"?: string | null,"usuario_id": string,"version": number
+                  }
+                  Update: {
+                    "enviado_en"?: string | null,"enviar_desde"?: string,"error"?: string | null,"estado"?: Database["public"]['Enums']["estado_correo"],"id"?: never,"intentos"?: number,"notificacion_id"?: string,"tomado_en"?: string | null,"usuario_id"?: string,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "correos_notificacion_id_fkey"
+      columns: ["notificacion_id"]
+isOneToOne: false
+      referencedRelation: "notificaciones"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "correos_usuario_id_fkey"
+      columns: ["usuario_id"]
 isOneToOne: false
       referencedRelation: "perfiles"
       referencedColumns: ["id"]
@@ -93,14 +119,14 @@ isOneToOne: false
                   ]
                 },"notificaciones": {
                   Row: {
-                    "aviso_id": string | null,"clave": string,"creada_en": string,"enlace": string,"id": string,"lugar_id": string | null,"reserva_id": string | null,"texto": string,"tipo": Database["public"]['Enums']["tipo_notificacion"],"titulo": string,"urgente": boolean,"usuario_id": string | null,"vence_el": string | null,"visible": boolean,"guardar_notificacion": undefined | null
+                    "aviso_id": string | null,"clave": string,"creada_en": string,"enlace": string,"id": string,"lugar_id": string | null,"por_correo": boolean,"reserva_id": string | null,"texto": string,"tipo": Database["public"]['Enums']["tipo_notificacion"],"titulo": string,"urgente": boolean,"usuario_id": string | null,"vence_el": string | null,"version": number,"visible": boolean,"guardar_notificacion": undefined | null
                   }
                   ComputedFields: "guardar_notificacion"
                   Insert: {
-                    "aviso_id"?: string | null,"clave": string,"creada_en"?: string,"enlace": string,"id"?: string,"lugar_id"?: string | null,"reserva_id"?: string | null,"texto": string,"tipo": Database["public"]['Enums']["tipo_notificacion"],"titulo": string,"urgente"?: boolean,"usuario_id"?: string | null,"vence_el"?: string | null,"visible"?: boolean
+                    "aviso_id"?: string | null,"clave": string,"creada_en"?: string,"enlace": string,"id"?: string,"lugar_id"?: string | null,"por_correo"?: boolean,"reserva_id"?: string | null,"texto": string,"tipo": Database["public"]['Enums']["tipo_notificacion"],"titulo": string,"urgente"?: boolean,"usuario_id"?: string | null,"vence_el"?: string | null,"version"?: number,"visible"?: boolean
                   }
                   Update: {
-                    "aviso_id"?: string | null,"clave"?: string,"creada_en"?: string,"enlace"?: string,"id"?: string,"lugar_id"?: string | null,"reserva_id"?: string | null,"texto"?: string,"tipo"?: Database["public"]['Enums']["tipo_notificacion"],"titulo"?: string,"urgente"?: boolean,"usuario_id"?: string | null,"vence_el"?: string | null,"visible"?: boolean
+                    "aviso_id"?: string | null,"clave"?: string,"creada_en"?: string,"enlace"?: string,"id"?: string,"lugar_id"?: string | null,"por_correo"?: boolean,"reserva_id"?: string | null,"texto"?: string,"tipo"?: Database["public"]['Enums']["tipo_notificacion"],"titulo"?: string,"urgente"?: boolean,"usuario_id"?: string | null,"vence_el"?: string | null,"version"?: number,"visible"?: boolean
                   }
                   Relationships: [
                     {
@@ -145,14 +171,14 @@ isOneToOne: false
                   ]
                 },"preferencias": {
                   Row: {
-                    "notificaciones_vistas_en": string,"usuario_id": string
+                    "baja_token": string,"correo_avisos": boolean | null,"notificaciones_vistas_en": string,"usuario_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "notificaciones_vistas_en": string,"usuario_id": string
+                    "baja_token"?: string,"correo_avisos"?: boolean | null,"notificaciones_vistas_en": string,"usuario_id": string
                   }
                   Update: {
-                    "notificaciones_vistas_en"?: string,"usuario_id"?: string
+                    "baja_token"?: string,"correo_avisos"?: boolean | null,"notificaciones_vistas_en"?: string,"usuario_id"?: string
                   }
                   Relationships: [
                     {
@@ -201,14 +227,23 @@ isOneToOne: false
 "cancelar_reserva":
 { Args: { "reserva": string }; Returns: undefined
                            },
+"cerrar_correos":
+{ Args: { "resultados": Json }; Returns: undefined
+                           },
 "contar_no_vistas":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"darse_de_baja":
+{ Args: { "token": string }; Returns: boolean
                            },
 "describir_hora":
 { Args: { "momento": string }; Returns: string
                            },
 "es_directiva":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"guardar_correo_avisos":
+{ Args: { "acepta": boolean }; Returns: undefined
                            },
 "guardar_notificacion":
 { Args: { "n": Omit<Database["public"]['Tables']["notificaciones"]['Row'], Database["public"]['Tables']["notificaciones"]['ComputedFields']> }; Returns: undefined
@@ -229,10 +264,15 @@ isOneToOne: false
                            },
 "perfil_completo":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"tomar_correos":
+{ Args: { "lote": number,"maximo_diario": number }; Returns: {
+              "baja_token": string,"correo": string,"enlace": string,"id": number,"nombre": string,"texto": string,"tipo": Database["public"]['Enums']["tipo_notificacion"],"titulo": string,"urgente": boolean
+            }[]
                            }
           }
           Enums: {
-            "categoria_aviso": "Servicios"|"Comunidad"|"Ventas","estado_publicacion": "pendiente"|"aprobado"|"rechazado"|"retirado","estado_reserva": "pendiente"|"aprobada"|"rechazada"|"cancelada","motivo_reserva": "Partido"|"Entreno"|"Torneo"|"Evento comunal"|"Mantenimiento","rol_usuario": "vecino"|"directiva","tipo_evento": "Partido"|"Actividad","tipo_lugar": "negocio"|"punto","tipo_notificacion": "aviso"|"respuesta"|"revision"
+            "categoria_aviso": "Servicios"|"Comunidad"|"Ventas","estado_correo": "pendiente"|"enviando"|"enviado"|"fallido","estado_publicacion": "pendiente"|"aprobado"|"rechazado"|"retirado","estado_reserva": "pendiente"|"aprobada"|"rechazada"|"cancelada","motivo_reserva": "Partido"|"Entreno"|"Torneo"|"Evento comunal"|"Mantenimiento","rol_usuario": "vecino"|"directiva","tipo_evento": "Partido"|"Actividad","tipo_lugar": "negocio"|"punto","tipo_notificacion": "aviso"|"respuesta"|"revision"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -352,7 +392,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "categoria_aviso": ["Servicios", "Comunidad", "Ventas"],"estado_publicacion": ["pendiente", "aprobado", "rechazado", "retirado"],"estado_reserva": ["pendiente", "aprobada", "rechazada", "cancelada"],"motivo_reserva": ["Partido", "Entreno", "Torneo", "Evento comunal", "Mantenimiento"],"rol_usuario": ["vecino", "directiva"],"tipo_evento": ["Partido", "Actividad"],"tipo_lugar": ["negocio", "punto"],"tipo_notificacion": ["aviso", "respuesta", "revision"]
+            "categoria_aviso": ["Servicios", "Comunidad", "Ventas"],"estado_correo": ["pendiente", "enviando", "enviado", "fallido"],"estado_publicacion": ["pendiente", "aprobado", "rechazado", "retirado"],"estado_reserva": ["pendiente", "aprobada", "rechazada", "cancelada"],"motivo_reserva": ["Partido", "Entreno", "Torneo", "Evento comunal", "Mantenimiento"],"rol_usuario": ["vecino", "directiva"],"tipo_evento": ["Partido", "Actividad"],"tipo_lugar": ["negocio", "punto"],"tipo_notificacion": ["aviso", "respuesta", "revision"]
           }
         }
 } as const

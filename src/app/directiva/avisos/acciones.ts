@@ -20,7 +20,7 @@ const esquemaDecision = z.object({
   quedarse: z.literal("si").optional(),
 });
 
-async function cambiarEstado(datos: FormData, desde: EstadoPublicacion[], hacia: EstadoPublicacion, extra: { urgente?: boolean } = {}): Promise<Resultado> {
+async function cambiarEstado(datos: FormData, desde: EstadoPublicacion[], hacia: EstadoPublicacion, extra: { urgente?: boolean; enviar_correo?: boolean } = {}): Promise<Resultado> {
   if (!(await accesoDirectiva("/directiva"))) return { error: sinPermiso };
   const decision = esquemaDecision.safeParse(Object.fromEntries(datos));
   if (!decision.success) return { error: decision.error.issues[0].message };
@@ -54,7 +54,7 @@ async function cambiarEstado(datos: FormData, desde: EstadoPublicacion[], hacia:
 }
 
 export async function aprobarAviso(_anterior: Resultado, datos: FormData) {
-  return cambiarEstado(datos, ["pendiente"], "aprobado", { urgente: datos.get("urgente") === "si" });
+  return cambiarEstado(datos, ["pendiente"], "aprobado", { urgente: datos.get("urgente") === "si", enviar_correo: datos.get("enviar_correo") === "si" });
 }
 export async function rechazarAviso(_anterior: Resultado, datos: FormData) {
   return cambiarEstado(datos, ["pendiente"], "rechazado");
@@ -74,7 +74,8 @@ export async function guardarAviso(_anterior: EstadoFormulario, datos: FormData)
   if (!(await accesoDirectiva("/directiva/avisos"))) return { error: sinPermiso };
   const aviso = esquemaAviso(enElSalvador(new Date()).dia).safeParse(Object.fromEntries(datos));
   if (!aviso.success) return { errores: erroresDe(aviso.error) };
-  const fila = { ...aviso.data, destacado: datos.get("destacado") === "si", urgente: datos.get("urgente") === "si" };
+  const marcada = (nombre: string) => datos.get(nombre) === "si";
+  const fila = { ...aviso.data, destacado: marcada("destacado"), urgente: marcada("urgente"), enviar_correo: marcada("enviar_correo") };
 
   const supabase = await crearClienteServidor();
   if (datos.has("id")) {

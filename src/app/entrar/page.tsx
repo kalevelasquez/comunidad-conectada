@@ -5,6 +5,7 @@ import { Ayuda } from "@/components/ayuda";
 import { Boton, BotonEnlace } from "@/components/boton";
 import { Encabezado } from "@/components/encabezado";
 import { MensajeError } from "@/components/mensaje";
+import { PreguntaCorreo } from "@/components/pregunta-correo";
 import { Tarjeta } from "@/components/tarjeta";
 import { rutaSegura } from "@/lib/acceso";
 import { obtenerPerfil } from "@/lib/sesion";
@@ -68,6 +69,7 @@ async function Contenido({ searchParams }: Pick<PageProps<"/entrar">, "searchPar
           volver={volver}
         />
       </Tarjeta>
+      <PreguntaCorreo siempre />
       <Tarjeta className="grid gap-3">
         <p>
           Entraste con <strong className="break-words">{perfil.correo}</strong>

@@ -68,7 +68,7 @@ test("la directiva puede quitarle lo urgente a una propuesta", async ({ browser 
   expect((await cliente.from("avisos").insert({ categoria: "Ventas", titulo, texto: "Junto a la cancha.", vence_el: enDias(3), urgente: true })).error).toBeNull();
   const page = await (await browser.newContext({ storageState: sesionDirectiva })).newPage();
   await page.goto("/directiva");
-  const casilla = page.locator("div.rounded-tarjeta").filter({ hasText: titulo }).filter({ has: page.getByRole("checkbox") }).last().getByRole("checkbox");
+  const casilla = page.locator("div.rounded-tarjeta").filter({ hasText: titulo }).filter({ has: page.getByRole("checkbox") }).last().getByRole("checkbox", { name: "Publicar como urgente" });
   await casilla.uncheck();
   await boton(page, "Aprobar", titulo).click();
   await expect(page.getByRole("status").filter({ hasText: "Publicaste el aviso" })).toBeVisible();

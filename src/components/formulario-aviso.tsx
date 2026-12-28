@@ -72,9 +72,14 @@ export function FormularioAviso(props: Props) {
         Es urgente. Solo si los vecinos deben saberlo hoy, como un corte de luz.
       </Casilla>
       {conDestacado ? (
-        <Casilla name="destacado" checked={datos.destacado} onChange={(e) => cambiar({ destacado: e.target.checked })}>
-          Es un aviso importante. Sale primero y en amarillo.
-        </Casilla>
+        <>
+          <Casilla name="destacado" checked={datos.destacado} onChange={(e) => cambiar({ destacado: e.target.checked })}>
+            Es un aviso importante. Sale primero y en amarillo.
+          </Casilla>
+          <Casilla name="enviar_correo" checked={datos.enviar_correo} onChange={(e) => cambiar({ enviar_correo: e.target.checked })}>
+            Enviar por correo a los vecinos que aceptaron recibirlos.
+          </Casilla>
+        </>
       ) : null}
       <MensajeError>{estado.error ?? (estado.errores ? "Revisa lo que está marcado en rojo." : null)}</MensajeError>
       <Boton type="submit" disabled={enviando || estado.listo}>

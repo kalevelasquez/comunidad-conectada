@@ -6,6 +6,7 @@ import { BotonEnlace } from "@/components/boton";
 import { Cargando } from "@/components/cargando";
 import { Encabezado } from "@/components/encabezado";
 import { Icono, type NombreIcono } from "@/components/icono";
+import { PreguntaCorreo } from "@/components/pregunta-correo";
 import { Tarjeta } from "@/components/tarjeta";
 import { enlaceEntrar } from "@/lib/acceso";
 import { enElSalvador } from "@/lib/fechas";
@@ -50,6 +51,7 @@ async function Lista() {
 
   return (
     <>
+      <PreguntaCorreo />
       {lista.data.length === 0 ? <Tarjeta>No hay notificaciones por ahora.</Tarjeta> : null}
       {lista.data.length > 0 ? <MarcarVistas hasta={lista.data[0].creada_en} cuenta={perfil !== null} /> : null}
       <ul className="grid grid-cols-1 gap-4">

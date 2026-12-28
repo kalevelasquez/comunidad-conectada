@@ -8,6 +8,7 @@
 --    las marcas con signo de dólar que tiene a los lados se quedan.
 -- 3. Ejecuta todo en el editor de SQL de Supabase.
 --
+-- La copia no guarda quién aceptó recibir correos: la aplicación lo pregunta otra vez.
 -- Las cuentas no se recuperan: cada persona vuelve a entrar con su correo. Las reservas
 -- conservan el nombre y el teléfono, y la directiva las sigue viendo en el panel.
 
@@ -44,8 +45,8 @@ cross join jsonb_populate_recordset(null::public.reservas, datos -> 'reservas') 
 left join jsonb_populate_recordset(null::public.perfiles, datos -> 'perfiles') antes on antes.id = r.usuario_id
 left join public.perfiles actual on actual.id = r.usuario_id;
 
-insert into public.avisos (id, autor_id, categoria, titulo, texto, fecha, vence_el, destacado, urgente, estado, nota_directiva, creado_en)
-select a.id, actual.id, a.categoria, a.titulo, a.texto, a.fecha, a.vence_el, a.destacado, coalesce(a.urgente, false), a.estado, a.nota_directiva, a.creado_en
+insert into public.avisos (id, autor_id, categoria, titulo, texto, fecha, vence_el, destacado, urgente, enviar_correo, estado, nota_directiva, creado_en)
+select a.id, actual.id, a.categoria, a.titulo, a.texto, a.fecha, a.vence_el, a.destacado, coalesce(a.urgente, false), coalesce(a.enviar_correo, true), a.estado, a.nota_directiva, a.creado_en
 from copia
 cross join jsonb_populate_recordset(null::public.avisos, datos -> 'avisos') a
 left join public.perfiles actual on actual.id = a.autor_id;
@@ -68,6 +69,8 @@ alter table public.lugares enable trigger user;
 update public.avisos set estado = estado where estado in ('aprobado', 'pendiente') and vence_el >= public.hoy_local();
 update public.reservas set estado = estado where estado = 'pendiente' and lower(periodo) > now();
 update public.lugares set estado = estado where estado = 'pendiente';
+-- Recuperar una copia no le escribe a nadie.
+delete from public.correos where estado = 'pendiente';
 
 commit;
 

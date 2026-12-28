@@ -9,7 +9,7 @@ export type EstadoPublicacion = Database["public"]["Enums"]["estado_publicacion"
 
 export const DIAS_MAXIMOS = 90;
 
-export type DatosAviso = { categoria: string; titulo: string; texto: string; fecha: string; vence_el: string; destacado: boolean; urgente: boolean };
+export type DatosAviso = { categoria: string; titulo: string; texto: string; fecha: string; vence_el: string; destacado: boolean; urgente: boolean; enviar_correo: boolean };
 
 const largo = (minimo: number, maximo: number, corto: string) =>
   z.string().trim().min(minimo, corto).max(maximo, `Escribe un texto más corto, de ${maximo} letras o menos.`);

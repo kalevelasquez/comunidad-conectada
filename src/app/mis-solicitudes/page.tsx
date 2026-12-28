@@ -6,6 +6,7 @@ import { Ayuda } from "@/components/ayuda";
 import { BotonEnlace } from "@/components/boton";
 import { Encabezado } from "@/components/encabezado";
 import { Estado, type NombreEstado } from "@/components/estado";
+import { PreguntaCorreo } from "@/components/pregunta-correo";
 import { Tarjeta } from "@/components/tarjeta";
 import { enlaceEntrar } from "@/lib/acceso";
 import { leerPeriodo, textoPeriodo } from "@/lib/cancha";
@@ -90,6 +91,7 @@ async function Solicitudes({ searchParams }: Pick<PageProps<"/mis-solicitudes">,
           {enviada === "aviso" ? "Enviamos tu aviso." : enviada === "lugar" ? "Enviamos el lugar." : "Enviamos tu solicitud."} La directiva va a revisar lo que pediste y verás la respuesta aquí.
         </p>
       ) : null}
+      <PreguntaCorreo />
       <h2 className="text-subtitulo">Próximas reservas</h2>
       {vigentes.map((reserva) => (
         <Solicitud key={reserva.id} {...reserva} />

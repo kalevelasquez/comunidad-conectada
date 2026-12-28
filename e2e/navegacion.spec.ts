@@ -29,7 +29,7 @@ test("el menú está abajo en el teléfono y arriba en la computadora", async ({
 });
 
 test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
-  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer", "/instalar", "/privacidad", "/notificaciones"]) {
+  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer", "/instalar", "/privacidad", "/notificaciones", "/baja"]) {
     await page.goto(ruta);
     await expect(page.getByText(/^(Buscando|Un momento)/)).toHaveCount(0);
     for (const enlace of await page.locator("header a:visible, main a:not(.leaflet-control-attribution a):visible, main button:visible, main label:has(input):visible, main input:not([type=radio], [type=checkbox]):visible").all()) {
@@ -41,7 +41,7 @@ test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
 test("con la letra al 200 % nada se sale de la pantalla ni queda tapado", async ({ page }, info) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32 } });
-  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer", "/instalar", "/privacidad", "/notificaciones"]) {
+  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer", "/instalar", "/privacidad", "/notificaciones", "/baja"]) {
     await page.goto(ruta);
     // Primero deben llegar los datos: si no, se mide una página casi vacía.
     await expect(page.getByText(/^(Buscando|Un momento)/)).toHaveCount(0);

@@ -114,6 +114,9 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
               <Casilla name="urgente" form={`aprobar-${a.id}`} defaultChecked={a.urgente}>
                 Publicar como urgente
               </Casilla>
+              <Casilla name="enviar_correo" form={`aprobar-${a.id}`} defaultChecked={a.enviar_correo}>
+                Enviar por correo a los vecinos que aceptaron recibirlos
+              </Casilla>
               <Revisar id={a.id} descripcion={`Aviso, ${a.titulo}`} conAprobar alAprobar={aprobarAviso} alRechazar={rechazarAviso} idFormulario={`aprobar-${a.id}`} />
             </TarjetaAvisoDirectiva>
           ))}

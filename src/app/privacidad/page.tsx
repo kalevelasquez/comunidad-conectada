@@ -24,11 +24,12 @@ export default function PaginaPrivacidad() {
         </Parte>
         <Parte titulo="Para qué los usamos">
           <p>Solo para responder tus solicitudes y organizar la cancha, los avisos y el mapa. No los vendemos ni los usamos para publicidad.</p>
+          <p>Tu correo sirve para enviarte el código para entrar y la respuesta a lo que pides. Los avisos para todos solo te llegan si aceptas recibirlos. Cada correo trae un enlace para no recibir más.</p>
         </Parte>
         <Parte titulo="Quién los ve">
           <p>Tú y las personas de la directiva. Los demás vecinos solo ven si una hora está ocupada, sin tu nombre ni tu teléfono.</p>
           <p>Lo que escribes en un aviso o en un lugar del mapa sí lo ven todos cuando se publica. No pongas ahí datos que no quieras compartir.</p>
-          <p>Los datos se guardan con las empresas Supabase y Vercel, que hacen funcionar la aplicación.</p>
+          <p>Los datos se guardan con las empresas Supabase y Vercel, que hacen funcionar la aplicación. La empresa Resend envía los correos: recibe tu correo, tu nombre y el texto del mensaje.</p>
         </Parte>
         <Parte titulo="El mapa y tu ubicación">
           <p>El mapa viene de OpenStreetMap, que recibe la dirección de internet de tu teléfono, como cualquier página que visitas.</p>

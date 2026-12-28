@@ -13,7 +13,7 @@ async function sinProblemas(page: Page, rutas: string[]) {
 }
 
 test("las páginas públicas no tienen errores de accesibilidad", async ({ page }) => {
-  await sinProblemas(page, ["/", "/cancha", "/mapa", "/avisos", "/eventos", "/entrar", "/instalar", "/privacidad", "/notificaciones", "/sin-conexion"]);
+  await sinProblemas(page, ["/", "/cancha", "/mapa", "/avisos", "/eventos", "/entrar", "/instalar", "/privacidad", "/notificaciones", "/baja", "/sin-conexion"]);
 });
 
 test("ninguna otra página puede mostrar la aplicación adentro", async ({ request }) => {
