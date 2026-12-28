@@ -71,6 +71,9 @@ async function Contenido({ searchParams }: Pick<PageProps<"/entrar">, "searchPar
         <p>
           Entraste con <strong className="break-words">{perfil.correo}</strong>
         </p>
+        <BotonEnlace href="/mis-solicitudes" variante="secundario">
+          Ver mis solicitudes
+        </BotonEnlace>
         {perfil.rol === "directiva" ? (
           <BotonEnlace href="/directiva" variante="secundario">
             Ir al panel de la directiva

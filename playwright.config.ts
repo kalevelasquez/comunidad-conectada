@@ -19,6 +19,8 @@ export default defineConfig({
     port: puerto,
     timeout: 120_000,
     env: {
+      // Como en Vercel.
+      TZ: "UTC",
       NEXT_PUBLIC_SUPABASE_URL: supabaseLocal,
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: claveLocal,
       NEXT_PUBLIC_SITE_URL: `http://localhost:${puerto}`,

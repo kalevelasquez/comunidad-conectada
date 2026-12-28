@@ -57,3 +57,15 @@ export async function clienteConSesion(correo: string) {
   expect(error).toBeNull();
   return { cliente, id: data.user!.id };
 }
+
+/** Vecino nuevo con su perfil completo, listo para reservar. */
+export async function vecinoListo() {
+  const sesion = await clienteConSesion(correoNuevo());
+  const { error } = await sesion.cliente.rpc("guardar_perfil", {
+    nuevo_nombre: "Vecino Prueba",
+    nuevo_telefono: "7555 0101",
+    acepta: true,
+  });
+  expect(error).toBeNull();
+  return sesion;
+}
