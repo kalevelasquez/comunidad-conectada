@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/*
+  Colores, letras y medidas de docs/diseno.md.
+  "initial" borra los valores de fábrica de Tailwind: así solo se pueden usar los de la guía.
+*/
+@theme {
+  --color-*: initial;
+  --color-blanco: #ffffff;
+  --color-azul: #1546c0;
+  --color-azul-oscuro: #0f3493;
+  --color-noche: #0d1f47;
+  --color-texto-suave: #414d67;
+  --color-azul-claro: #dde7ff;
+  --color-borde: #6585dc;
+  --color-amarillo: #ffcb2e;
+  --color-amarillo-sombra: #dfa400;
+  --color-gris: #e3e8f2;
+  --color-fondo: #eff4fe;
+  --color-aviso: #fff3cc;
+  --color-error: #8a1f0a;
+  --color-error-fondo: #fde7df;
+
+  /* En rem, para respetar el tamaño de letra que la persona configure. */
+  --text-*: initial;
+  --text-nota: 1.0625rem; /* 17 px: nunca más pequeño */
+  --text-nota--line-height: 1.5;
+  --text-texto: 1.125rem; /* 18 px */
+  --text-texto--line-height: 1.5;
+  --text-boton: 1.3125rem; /* 21 px */
+  --text-boton--line-height: 1.25;
+  --text-subtitulo: 1.4375rem; /* 23 px */
+  --text-subtitulo--line-height: 1.3;
+  --text-titulo: min(2rem, 14vw); /* 32 px. El tope evita que una palabra larga se corte con letra gigante. */
+  --text-titulo--line-height: 1.2;
+  --text-titulo-grande: 2.6875rem; /* 43 px */
+  --text-titulo-grande--line-height: 1.2;
+
+  --radius-tarjeta: 26px;
+  --radius-boton: 22px;
+  --radius-encabezado: 32px;
+
+  --shadow-tarjeta: 0 1px 3px rgba(13, 31, 71, 0.1), 0 10px 28px rgba(13, 31, 71, 0.08);
+  --shadow-boton: inset 0 -4px 0 var(--color-amarillo-sombra);
+}
+
+@theme inline {
+  --font-titulo: var(--fuente-lexend);
+  --font-texto: var(--fuente-atkinson);
+}
+
+@layer base {
+  html {
+    /* Deja espacio para que el menú fijo no tape lo que tiene el foco. */
+    scroll-padding-block: 1rem 7rem;
+  }
+
+  body {
+    @apply bg-fondo font-texto text-texto text-noche;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo font-bold wrap-break-word hyphens-auto;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-noche);
+    outline-offset: 3px;
+  }
+
+  .sobre-oscuro :focus-visible {
+    outline-color: var(--color-blanco);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

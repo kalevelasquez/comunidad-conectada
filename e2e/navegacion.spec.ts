@@ -1,0 +1,75 @@
+import { expect, test } from "@playwright/test";
+
+const paginas = [
+  { nombre: "Cancha", ruta: "/cancha", titulo: "Reservar la cancha" },
+  { nombre: "Mapa", ruta: "/mapa", titulo: "Mapa" },
+  { nombre: "Avisos", ruta: "/avisos", titulo: "Avisos" },
+  { nombre: "Eventos", ruta: "/eventos", titulo: "Partidos y eventos" },
+  { nombre: "Inicio", ruta: "/", titulo: "Comunidad Conectada" },
+];
+
+test("se navega entre las 5 secciones con el menú", async ({ page }) => {
+  await page.goto("/");
+  const menu = page.getByRole("navigation", { name: "Menú principal" });
+  await expect(menu.getByRole("link")).toHaveCount(5);
+
+  for (const { nombre, ruta, titulo } of paginas) {
+    await menu.getByRole("link", { name: nombre }).click();
+    await expect(page).toHaveURL(ruta);
+    await expect(page.getByRole("heading", { level: 1, name: titulo })).toBeVisible();
+    await expect(menu.locator('[aria-current="page"]')).toHaveText(nombre);
+  }
+});
+
+test("el menú está abajo en el teléfono y arriba en la computadora", async ({ page }, info) => {
+  await page.goto("/");
+  const caja = (await page.getByRole("navigation").boundingBox())!;
+  if (info.project.name === "telefono") expect(caja.y).toBeGreaterThan(700);
+  else expect(caja.y).toBeLessThan(50);
+});
+
+test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
+  for (const { ruta } of paginas) {
+    await page.goto(ruta);
+    for (const enlace of await page.locator("nav a, main a, main button").all()) {
+      expect((await enlace.boundingBox())!.height).toBeGreaterThanOrEqual(52);
+    }
+  }
+});
+
+test("con la letra al 200 % nada se sale de la pantalla ni queda tapado", async ({ page }, info) => {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32 } });
+  for (const { ruta } of paginas) {
+    await page.goto(ruta);
+    const medidas = await page.evaluate(() => ({
+      letra: getComputedStyle(document.documentElement).fontSize,
+      sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      // Textos más anchos que la caja que los contiene.
+      cortados: [...document.querySelectorAll("main h1, main h2, main p, main a")]
+        .filter((e) => e.scrollWidth > e.clientWidth && getComputedStyle(e).display !== "inline")
+        .map((e) => e.textContent),
+      menu: getComputedStyle(document.querySelector("nav")!).position,
+    }));
+    expect(medidas.letra).toBe("32px");
+    expect(medidas.sobra).toBeLessThanOrEqual(0);
+    expect(medidas.cortados).toEqual([]);
+    if (info.project.name === "telefono") expect(medidas.menu).toBe("static");
+  }
+});
+
+test("el teclado permite saltar al contenido", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const salto = page.getByRole("link", { name: "Saltar al contenido" });
+  await expect(salto).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#contenido")).toBeFocused();
+});
+
+test("una dirección que no existe ofrece volver al inicio", async ({ page }) => {
+  const respuesta = await page.goto("/no-existe");
+  expect(respuesta!.status()).toBe(404);
+  await page.getByRole("link", { name: "Volver al inicio" }).click();
+  await expect(page).toHaveURL("/");
+});
