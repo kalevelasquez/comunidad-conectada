@@ -10,7 +10,7 @@ export type Aviso = { id: string; categoria: Categoria; titulo: string; texto: s
 export function TarjetaAviso({ aviso: a, nivel: Titulo = "h3" }: { aviso: Aviso; nivel?: "h2" | "h3" }) {
   return (
     <article className={`flex flex-col rounded-tarjeta p-[18px] shadow-tarjeta ${a.destacado ? "bg-aviso" : "bg-blanco"}`}>
-      <p className="flex items-center gap-3 font-bold text-texto-suave">
+      <p className="flex flex-wrap items-center gap-3 font-bold text-texto-suave">
         <span className={`grid size-13 shrink-0 place-items-center rounded-2xl text-noche ${a.destacado ? "bg-amarillo" : "bg-azul-claro"}`}>
           <Icono nombre={iconos[a.categoria]} className="size-7" />
         </span>

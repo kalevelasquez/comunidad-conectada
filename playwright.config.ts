@@ -9,9 +9,16 @@ export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   workers: 4,
-  use: { baseURL: `http://localhost:${puerto}`, channel: "chrome", locale: "es-SV" },
+  use: {
+    baseURL: `http://localhost:${puerto}`,
+    channel: "chrome",
+    locale: "es-SV",
+    // OpenStreetMap no permite robots en sus mosaicos: aquí ese servidor no existe.
+    launchOptions: { args: ["--host-resolver-rules=MAP tile.openstreetmap.org ~NOTFOUND"] },
+  },
   projects: [
-    { name: "preparar", testMatch: "*.setup.ts" },
+    { name: "preparar", testMatch: "*.setup.ts", teardown: "limpiar" },
+    { name: "limpiar", testMatch: "*.teardown.ts" },
     { name: "telefono", dependencies: ["preparar"], use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
     { name: "computadora", dependencies: ["preparar"], use: { viewport: { width: 1280, height: 900 } } },
   ],

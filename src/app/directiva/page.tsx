@@ -5,15 +5,19 @@ import { BotonEnlace } from "@/components/boton";
 import { Encabezado } from "@/components/encabezado";
 import { Estado } from "@/components/estado";
 import { Tarjeta } from "@/components/tarjeta";
+import type { EstadoPublicacion } from "@/lib/avisos";
 import { cargarCalendario } from "@/lib/calendario";
 import { accesoDirectiva, reservaPorId, reservasEntre, type ReservaDirectiva } from "@/lib/directiva";
 import { enElSalvador } from "@/lib/fechas";
-import { avisoPorId, avisosDirectiva, type AvisoDirectiva } from "@/lib/publicaciones";
+import { lugaresDirectiva, lugarPorId } from "@/lib/leer-lugares";
+import { avisoPorId, avisosDirectiva } from "@/lib/publicaciones";
 import { salir } from "../entrar/acciones";
 import { aprobarAviso, deshacerAviso, rechazarAviso } from "./avisos/acciones";
 import { Deshacer, Quitar, Revisar } from "./decisiones";
+import { aprobarLugar, deshacerLugar, rechazarLugar } from "./lugares/acciones";
 import { SinPermiso } from "./sin-permiso";
 import { TarjetaAvisoDirectiva } from "./tarjeta-aviso-directiva";
+import { TarjetaLugarDirectiva } from "./tarjeta-lugar-directiva";
 import { describir, TarjetaReserva } from "./tarjeta-reserva";
 
 export const metadata: Metadata = { title: "Panel de la directiva" };
@@ -41,7 +45,7 @@ function Marco({ titulo, descripcion, esquina, children }: { titulo: string; des
 }
 
 async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchParams">) {
-  const [{ hecho, aviso: avisoHecho }, perfil] = await Promise.all([searchParams, accesoDirectiva("/directiva")]);
+  const [{ hecho, aviso: avisoHecho, lugar: lugarHecho }, perfil] = await Promise.all([searchParams, accesoDirectiva("/directiva")]);
   if (!perfil) {
     return (
       <Marco titulo="Panel de la directiva">
@@ -53,12 +57,15 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
   const ahora = new Date();
   const idHecho = z.uuid().safeParse(hecho);
   const idAviso = z.uuid().safeParse(avisoHecho);
-  const [todas, calendario, reciente, propuestos, avisoReciente] = await Promise.all([
+  const idLugar = z.uuid().safeParse(lugarHecho);
+  const [todas, calendario, reciente, propuestos, avisoReciente, lugares, lugarReciente] = await Promise.all([
     reservasEntre(ahora, null, ["pendiente", "aprobada", "rechazada"]),
     cargarCalendario({}),
     idHecho.success ? reservaPorId(idHecho.data) : null,
     avisosDirectiva(["pendiente"]),
     idAviso.success ? avisoPorId(idAviso.data) : null,
+    lugaresDirectiva(["pendiente"]),
+    idLugar.success ? lugarPorId(idLugar.data) : null,
   ]);
   const futuras = todas.filter((r) => r.inicio > ahora);
   const pendientes = futuras.filter((r) => r.estado === "pendiente");
@@ -67,7 +74,7 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
 
   const hoy = enElSalvador(ahora).dia;
   const avisos = propuestos.filter((a) => a.vence_el >= hoy);
-  const total = pendientes.length + avisos.length;
+  const total = pendientes.length + avisos.length + lugares.length;
   const titulo =
     total === 0 ? "Nada por revisar" : total === 1 ? "1 solicitud por revisar" : `${total} solicitudes por revisar`;
 
@@ -86,7 +93,12 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:items-start lg:gap-9">
         <div className="grid grid-cols-1 gap-4">
           {reciente ? <Hecho reserva={reciente} /> : null}
-          {avisoReciente ? <AvisoHecho aviso={avisoReciente} /> : null}
+          {avisoReciente ? (
+            <PublicacionHecha que="el aviso" id={avisoReciente.id} nombre={avisoReciente.titulo} estado={avisoReciente.estado} accion={deshacerAviso} />
+          ) : null}
+          {lugarReciente ? (
+            <PublicacionHecha que="el lugar" id={lugarReciente.id} nombre={lugarReciente.nombre} estado={lugarReciente.estado} accion={deshacerLugar} />
+          ) : null}
           <h2 className="sr-only">Por revisar</h2>
           {total === 0 ? <Tarjeta>Las solicitudes nuevas de los vecinos aparecerán aquí.</Tarjeta> : null}
           {pendientes.map((r) => (
@@ -98,6 +110,11 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
             <TarjetaAvisoDirectiva key={a.id} aviso={a}>
               <Revisar id={a.id} descripcion={`Aviso, ${a.titulo}`} conAprobar alAprobar={aprobarAviso} alRechazar={rechazarAviso} />
             </TarjetaAvisoDirectiva>
+          ))}
+          {lugares.map((l) => (
+            <TarjetaLugarDirectiva key={l.id} lugar={l}>
+              <Revisar id={l.id} descripcion={`Lugar, ${l.nombre}`} conAprobar alAprobar={aprobarLugar} alRechazar={rechazarLugar} />
+            </TarjetaLugarDirectiva>
           ))}
         </div>
 
@@ -133,6 +150,9 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
           </BotonEnlace>
           <BotonEnlace href="/directiva/eventos" variante="secundario">
             Administrar eventos
+          </BotonEnlace>
+          <BotonEnlace href="/directiva/lugares" variante="secundario">
+            Administrar el mapa
           </BotonEnlace>
           <BotonEnlace href="/directiva/personas" variante="secundario">
             Personas de la directiva
@@ -185,20 +205,22 @@ function Hecho({ reserva: r }: { reserva: ReservaDirectiva }) {
   );
 }
 
-function AvisoHecho({ aviso: a }: { aviso: AvisoDirectiva }) {
+type PropsHecha = { que: "el aviso" | "el lugar"; id: string; nombre: string; estado: EstadoPublicacion; accion: typeof deshacerAviso };
+
+function PublicacionHecha({ que, id, nombre, estado, accion }: PropsHecha) {
   const frase = {
-    aprobado: "Publicaste el aviso",
-    rechazado: "Rechazaste el aviso",
-    pendiente: "El aviso volvió a quedar por revisar",
-    retirado: "Retiraste el aviso",
-  }[a.estado];
+    aprobado: `Publicaste ${que}`,
+    rechazado: `Rechazaste ${que}`,
+    pendiente: `${que.replace("el", "El")} volvió a quedar por revisar`,
+    retirado: `Retiraste ${que}`,
+  }[estado];
   return (
     <div className="grid gap-3 rounded-tarjeta bg-azul-claro p-[18px] [&_button]:bg-blanco">
       <p role="status">
-        <strong>{frase}:</strong> {a.titulo}.
+        <strong>{frase}:</strong> {nombre}.
       </p>
-      {a.estado === "aprobado" || a.estado === "rechazado" ? (
-        <Deshacer id={a.id} descripcion={a.titulo} accion={deshacerAviso} />
+      {estado === "aprobado" || estado === "rechazado" ? (
+        <Deshacer id={id} descripcion={nombre} accion={accion} />
       ) : null}
     </div>
   );

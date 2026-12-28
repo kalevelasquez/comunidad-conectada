@@ -84,3 +84,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Leaflet trae letra de 12 px y botones de 30 px: aquí se llevan a las medidas de la guía. */
+.mapa.leaflet-container {
+  background: var(--color-azul-claro);
+  font: inherit;
+}
+.mapa .leaflet-control-attribution {
+  max-width: 100%;
+  padding: 2px 8px;
+  background: var(--color-blanco);
+  color: var(--color-noche);
+  font-size: var(--text-nota);
+}
+.mapa .leaflet-control-attribution a {
+  color: var(--color-azul-oscuro);
+  text-decoration: underline;
+}
+.mapa.leaflet-container .leaflet-control-zoom a {
+  width: 52px;
+  height: 52px;
+  color: var(--color-noche);
+  font-size: 1.75rem;
+  line-height: 50px;
+}
+.mapa .leaflet-marker-icon {
+  display: grid;
+}

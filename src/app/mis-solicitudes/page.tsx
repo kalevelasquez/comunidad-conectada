@@ -37,7 +37,7 @@ const estados: Record<Database["public"]["Enums"]["estado_reserva"], NombreEstad
   cancelada: "cancelada",
 };
 
-const estadosAviso: Record<Database["public"]["Enums"]["estado_publicacion"], NombreEstado> = {
+const estadosPublicacion: Record<Database["public"]["Enums"]["estado_publicacion"], NombreEstado> = {
   pendiente: "en-revision",
   aprobado: "publicado",
   rechazado: "rechazado",
@@ -64,6 +64,13 @@ async function Solicitudes({ searchParams }: Pick<PageProps<"/mis-solicitudes">,
     .order("creado_en", { ascending: false })
     .limit(30);
   if (avisos.error) throw new Error(`No se pudieron leer los avisos: ${avisos.error.message}`);
+  const lugares = await supabase
+    .from("lugares")
+    .select("id, nombre, estado, nota_directiva")
+    .eq("propuesto_por", perfil.id)
+    .order("creado_en", { ascending: false })
+    .limit(30);
+  if (lugares.error) throw new Error(`No se pudieron leer los lugares: ${lugares.error.message}`);
   const hoy = enElSalvador(ahora).dia;
   if (error) throw new Error(`No se pudieron leer las solicitudes: ${error.message}`);
 
@@ -79,7 +86,7 @@ async function Solicitudes({ searchParams }: Pick<PageProps<"/mis-solicitudes">,
     <>
       {enviada ? (
         <p role="status" className="rounded-tarjeta bg-azul-claro p-[18px] font-bold">
-          {enviada === "aviso" ? "Enviamos tu aviso." : "Enviamos tu solicitud."} La directiva va a revisar lo que pediste y verás la respuesta aquí.
+          {enviada === "aviso" ? "Enviamos tu aviso." : enviada === "lugar" ? "Enviamos el lugar." : "Enviamos tu solicitud."} La directiva va a revisar lo que pediste y verás la respuesta aquí.
         </p>
       ) : null}
       <h2 className="text-subtitulo">Próximas reservas</h2>
@@ -88,20 +95,19 @@ async function Solicitudes({ searchParams }: Pick<PageProps<"/mis-solicitudes">,
       ))}
       {vigentes.length === 0 ? <Tarjeta>No tienes reservas próximas.</Tarjeta> : null}
       <BotonEnlace href="/cancha">Reservar la cancha</BotonEnlace>
-      {avisos.data.length > 0 ? <h2 className="mt-2 text-subtitulo">Mis avisos</h2> : null}
-      {avisos.data.map((a) => (
-        <Tarjeta key={a.id} className="grid gap-2">
-          <h3 className="text-texto wrap-break-word">{a.titulo}</h3>
-          <p className="font-bold text-texto-suave">
-            <Estado nombre={a.vence_el < hoy && a.estado !== "rechazado" ? "vencido" : estadosAviso[a.estado]} />
-          </p>
-          {a.nota_directiva ? (
-            <p>
-              <strong>La directiva dice:</strong> {a.nota_directiva}
-            </p>
-          ) : null}
-        </Tarjeta>
-      ))}
+      <Publicaciones
+        titulo="Mis avisos"
+        lista={avisos.data.map((a) => ({
+          id: a.id,
+          nombre: a.titulo,
+          estado: a.vence_el < hoy && a.estado !== "rechazado" ? "vencido" : estadosPublicacion[a.estado],
+          nota: a.nota_directiva,
+        }))}
+      />
+      <Publicaciones
+        titulo="Mis lugares"
+        lista={lugares.data.map((l) => ({ id: l.id, nombre: l.nombre, estado: estadosPublicacion[l.estado], nota: l.nota_directiva }))}
+      />
       {anteriores.length > 0 ? <h2 className="mt-2 text-subtitulo">Reservas anteriores</h2> : null}
       {anteriores.map((reserva) => (
         <Solicitud key={reserva.id} {...reserva} />
@@ -144,5 +150,29 @@ function Solicitud({ id, motivo, estado, dia, horas, nota_directiva, vigente }: 
       ) : null}
       {vigente ? <Cancelar id={id} descripcion={`${dia}, ${horas}`} /> : null}
     </Tarjeta>
+  );
+}
+
+type Publicacion = { id: string; nombre: string; estado: NombreEstado; nota: string | null };
+
+function Publicaciones({ titulo, lista }: { titulo: string; lista: Publicacion[] }) {
+  if (lista.length === 0) return null;
+  return (
+    <>
+      <h2 className="mt-2 text-subtitulo">{titulo}</h2>
+      {lista.map((p) => (
+        <Tarjeta key={p.id} className="grid gap-2">
+          <h3 className="text-texto wrap-break-word">{p.nombre}</h3>
+          <p className="font-bold text-texto-suave">
+            <Estado nombre={p.estado} />
+          </p>
+          {p.nota ? (
+            <p>
+              <strong>La directiva dice:</strong> {p.nota}
+            </p>
+          ) : null}
+        </Tarjeta>
+      ))}
+    </>
   );
 }
