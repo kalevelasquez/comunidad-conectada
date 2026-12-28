@@ -8,6 +8,9 @@ const correosLocal = "http://127.0.0.1:54324";
 /** Clave pública de fábrica: es igual en todas las instalaciones locales de Supabase. */
 export const claveLocal = "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH";
 
+/** Sesión de la directiva. Playwright vacía esta carpeta en cada corrida y Git la ignora. */
+export const sesionDirectiva = "test-results/directiva.json";
+
 export const correoNuevo = () => `prueba-${crypto.randomUUID()}@ejemplo.com`;
 
 /** Lee el último código en el buzón de pruebas. */
@@ -59,10 +62,10 @@ export async function clienteConSesion(correo: string) {
 }
 
 /** Vecino nuevo con su perfil completo, listo para reservar. */
-export async function vecinoListo() {
+export async function vecinoListo(nombre = "Vecino Prueba") {
   const sesion = await clienteConSesion(correoNuevo());
   const { error } = await sesion.cliente.rpc("guardar_perfil", {
-    nuevo_nombre: "Vecino Prueba",
+    nuevo_nombre: nombre,
     nuevo_telefono: "7555 0101",
     acepta: true,
   });

@@ -3,12 +3,14 @@ import type { ReactNode } from "react";
 type Props = {
   titulo: ReactNode;
   descripcion: string;
+  /** Botón pequeño arriba a la derecha, solo en el teléfono. */
+  esquina?: ReactNode;
   /** "noche" es solo para el panel de la directiva. */
   tono?: "azul" | "noche";
   children?: ReactNode;
 };
 
-export function Encabezado({ titulo, descripcion, tono = "azul", children }: Props) {
+export function Encabezado({ titulo, descripcion, tono = "azul", esquina, children }: Props) {
   return (
     <div
       className={`sobre-oscuro relative overflow-hidden rounded-b-encabezado px-[22px] py-6.5 text-blanco lg:rounded-encabezado lg:px-10 lg:py-8 ${
@@ -17,6 +19,7 @@ export function Encabezado({ titulo, descripcion, tono = "azul", children }: Pro
     >
       <CirculoCentral />
       <div className="relative">
+        {esquina ? <div className="mb-2 flex justify-end lg:hidden">{esquina}</div> : null}
         <h1 className="text-titulo lg:text-titulo-grande">{titulo}</h1>
         <p className="mt-1 lg:text-[1.3125rem]">{descripcion}</p>
         {children}

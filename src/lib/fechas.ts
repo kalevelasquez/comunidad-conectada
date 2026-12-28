@@ -81,6 +81,13 @@ function parteDelDia(minutos: number): string {
   return minutos < 18 * 60 ? "de la tarde" : "de la noche";
 }
 
+/** «6 de la mañana», «12 del mediodía» */
+export function textoHora(hora: string): string {
+  const [horas, minutos] = hora.split(":").map(Number);
+  if (horas === 12 && minutos === 0) return "12 del mediodía";
+  return `${horas % 12 || 12}${minutos ? `:${String(minutos).padStart(2, "0")}` : ""} ${parteDelDia(horas * 60 + minutos)}`;
+}
+
 /** «12 a 2 de la tarde», «11 de la mañana a 1 de la tarde» */
 export function textoHoras(inicio: string, fin: string): string {
   const minutos = (hora: string) => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3, 5));

@@ -11,8 +11,9 @@ export default defineConfig({
   workers: 4,
   use: { baseURL: `http://localhost:${puerto}`, channel: "chrome", locale: "es-SV" },
   projects: [
-    { name: "telefono", use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
-    { name: "computadora", use: { viewport: { width: 1280, height: 900 } } },
+    { name: "preparar", testMatch: "*.setup.ts" },
+    { name: "telefono", dependencies: ["preparar"], use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
+    { name: "computadora", dependencies: ["preparar"], use: { viewport: { width: 1280, height: 900 } } },
   ],
   webServer: {
     command: `npm run build && npm run start -- --port ${puerto}`,

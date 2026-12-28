@@ -1,27 +1,35 @@
 "use client";
 
 import { useActionState, useState, type ReactNode } from "react";
-import { Boton } from "@/components/boton";
-import { MensajeError, Resumen } from "@/components/mensaje";
-import { Opcion } from "@/components/opcion";
 import { motivos, type Dia } from "@/lib/cancha";
-import { solicitarReserva } from "./acciones";
+import { Boton } from "./boton";
+import { MensajeError, Resumen } from "./mensaje";
+import { Opcion } from "./opcion";
+
+export type EstadoSolicitud = { error?: string };
 
 type Props = {
   dias: Dia[];
   inicial: { dia?: string; franja?: number; motivo?: string };
   /** Botones para cambiar de días. */
   navegacion: ReactNode;
+  accion: (anterior: EstadoSolicitud, datos: FormData) => Promise<EstadoSolicitud>;
+  textoBoton: string;
+  nota: string;
+  tituloResumen?: string;
+  /** Un paso más antes de revisar, por ejemplo quién pidió la cancha en persona. */
+  children?: ReactNode;
 };
 
 const panel = "lg:rounded-tarjeta lg:bg-blanco lg:p-6 lg:shadow-tarjeta";
 const titulo = "font-titulo text-subtitulo font-bold";
 
-export function Reserva({ dias, inicial, navegacion }: Props) {
+/** Los 3 pasos para reservar. Los usan el vecino y la directiva, cada uno con su acción. */
+export function Reserva({ dias, inicial, navegacion, accion: enviar, textoBoton, nota, tituloResumen = "Vas a pedir:", children }: Props) {
   const [diaTocado, setDia] = useState(inicial.dia);
   const [franja, setFranja] = useState(inicial.franja);
   const [motivo, setMotivo] = useState(inicial.motivo);
-  const [estado, accion, enviando] = useActionState(solicitarReserva, {});
+  const [estado, accion, enviando] = useActionState(enviar, {});
 
   // Si los días cambian, se muestra el primero con una hora libre.
   const dia =
@@ -133,10 +141,12 @@ export function Reserva({ dias, inicial, navegacion }: Props) {
           </div>
         </fieldset>
 
+        {children}
+
         <div className="grid gap-3">
-          <h2 className={`hidden lg:block ${titulo}`}>3. Revisa y envía</h2>
+          <h2 className={`hidden lg:block ${titulo}`}>{children ? "4" : "3"}. Revisa y envía</h2>
           <div aria-live="polite">
-            <Resumen titulo="Vas a pedir:">
+            <Resumen titulo={tituloResumen}>
               <p className="font-bold">
                 {hora ? `${dia.texto}, de ${hora.texto}` : "Todavía falta elegir una hora libre."}
               </p>
@@ -148,9 +158,9 @@ export function Reserva({ dias, inicial, navegacion }: Props) {
           <input type="hidden" name="motivo" value={motivo ?? ""} />
           <MensajeError>{estado.error}</MensajeError>
           <Boton type="submit" disabled={enviando}>
-            {enviando ? "Enviando…" : "Enviar solicitud"}
+            {enviando ? "Enviando…" : textoBoton}
           </Boton>
-          <p className="text-nota text-texto-suave">Solo la directiva verá tu nombre y teléfono.</p>
+          <p className="text-nota text-texto-suave">{nota}</p>
         </div>
       </div>
     </form>

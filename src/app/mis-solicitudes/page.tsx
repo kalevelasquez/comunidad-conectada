@@ -104,7 +104,7 @@ function Solicitud({ id, motivo, estado, dia, horas, nota_directiva, vigente }: 
             estado === "aprobada" ? "bg-azul-claro text-azul-oscuro" : "bg-gris text-texto-suave"
           }`}
         >
-          <Estado nombre={estados[estado]} />
+          <Estado nombre={estado === "pendiente" && !vigente ? "vencida" : estados[estado]} />
         </p>
       </div>
       {nota_directiva ? (

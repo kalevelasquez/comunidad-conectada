@@ -52,13 +52,5 @@ test("/directiva manda a entrar y rechaza a un vecino", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Completa tus datos" })).toBeVisible();
   await page.goto("/directiva");
   await expect(page.getByText("Tu cuenta no tiene permiso para entrar aquí")).toBeVisible();
-  await expect(page.getByText("revisar aquí las solicitudes")).toHaveCount(0);
-});
-
-test("/directiva abre para la directiva", async ({ page }, info) => {
-  test.skip(info.project.name !== "computadora", "La cuenta de ejemplo es una sola");
-  await page.goto("/directiva");
-  await entrar(page, "directiva@ejemplo.com");
-  await expect(page).toHaveURL("/directiva");
-  await expect(page.getByText("revisar aquí las solicitudes")).toBeVisible();
+  await expect(page.getByText("La cancha hoy")).toHaveCount(0);
 });

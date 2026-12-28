@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import { useId, type ComponentProps } from "react";
 
 type Props = Omit<ComponentProps<"input">, "id" | "name"> & {
   name: string;
@@ -9,19 +9,20 @@ type Props = Omit<ComponentProps<"input">, "id" | "name"> & {
 
 /** Campo de texto con su etiqueta siempre visible y el error justo debajo. */
 export function Campo({ name, etiqueta, ayuda, error, className = "", ...input }: Props) {
-  const descripcion = [ayuda && `${name}-ayuda`, error && `${name}-error`].filter(Boolean).join(" ");
+  const id = useId();
+  const descripcion = [ayuda && `${id}-ayuda`, error && `${id}-error`].filter(Boolean).join(" ");
   return (
-    <div>
-      <label htmlFor={name} className="font-bold">
+    <div className="min-w-0">
+      <label htmlFor={id} className="font-bold">
         {etiqueta}
       </label>
       {ayuda ? (
-        <p id={`${name}-ayuda`} className="text-nota text-texto-suave">
+        <p id={`${id}-ayuda`} className="text-nota text-texto-suave">
           {ayuda}
         </p>
       ) : null}
       <input
-        id={name}
+        id={id}
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={descripcion || undefined}
@@ -30,7 +31,7 @@ export function Campo({ name, etiqueta, ayuda, error, className = "", ...input }
         } ${className}`}
         {...input}
       />
-      <p id={`${name}-error`} aria-live="polite" className="font-bold text-error">
+      <p id={`${id}-error`} aria-live="polite" className="font-bold text-error">
         {error}
       </p>
     </div>

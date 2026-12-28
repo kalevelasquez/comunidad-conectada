@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import {
   construirCalendario, elegirDias, escribirPeriodo, esquemaSolicitud, leerPeriodo, textoPeriodo, type Franja,
 } from "./cancha";
-import { enElSalvador, esDia, instante, sumarDias, textoDia, textoHoras, textoRango } from "./fechas";
+import { enElSalvador, esDia, instante, sumarDias, textoDia, textoHora, textoHoras, textoRango } from "./fechas";
 
 const zonaOriginal = process.env.TZ;
 afterAll(() => {
@@ -48,6 +48,12 @@ describe("textos", () => {
     ["06:30:00", "08:00:00", "6:30 a 8 de la mañana"],
   ])("%s a %s", (inicio, fin, texto) => {
     expect(textoHoras(inicio, fin)).toBe(texto);
+  });
+
+  it("una hora sola", () => {
+    expect(["06:00:00", "12:00:00", "14:30", "18:00:00"].map(textoHora)).toEqual([
+      "6 de la mañana", "12 del mediodía", "2:30 de la tarde", "6 de la noche",
+    ]);
   });
 
   it("días y rangos", () => {

@@ -2,12 +2,11 @@
 
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
+import type { EstadoSolicitud } from "@/components/reserva";
 import { enlaceEntrar } from "@/lib/acceso";
 import { escribirPeriodo, esquemaSolicitud } from "@/lib/cancha";
 import { obtenerPerfil } from "@/lib/sesion";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
-
-export type EstadoSolicitud = { error?: string };
 
 export async function solicitarReserva(_anterior: EstadoSolicitud, datos: FormData): Promise<EstadoSolicitud> {
   const solicitud = esquemaSolicitud.safeParse(Object.fromEntries(datos));

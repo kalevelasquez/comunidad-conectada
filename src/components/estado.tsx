@@ -9,6 +9,7 @@ const estados = {
   pasada: { palabra: "Ya pasó", icono: "no" },
   aprobada: { palabra: "Aprobada", icono: "bien" },
   rechazada: { palabra: "Rechazada", icono: "no" },
+  vencida: { palabra: "Pasó sin respuesta", icono: "reloj" },
   cancelada: { palabra: "Cancelada", icono: "no" },
 } satisfies Record<string, { palabra: string; icono: NombreIcono }>;
 

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { clienteConSesion, clienteVisitante, correoNuevo } from "./apoyo";
+import { clienteConSesion, clienteVisitante, correoNuevo, vecinoListo } from "./apoyo";
 
 // Prueban la base de datos directamente, como lo haría alguien que se salta la interfaz.
 test.beforeEach(({}, info) => {
@@ -52,4 +52,25 @@ test("un visitante no puede leer perfiles ni reservas, ni guardar un perfil", as
   expect((await visitante.from("reservas").select("id")).error?.code).toBe("42501");
   const guardar = await visitante.rpc("guardar_perfil", { nuevo_nombre: "X", nuevo_telefono: "75550101", acepta: true });
   expect(guardar.error?.code).toBe("42501");
+});
+
+test("un vecino no puede hacer el trabajo de la directiva", async () => {
+  const { cliente } = await vecinoListo();
+  const { data } = await cliente.from("reservas").insert({ motivo: "Partido", periodo: periodo(44) }).select("id").single();
+  try {
+    // RLS no devuelve error al actualizar lo que no se puede tocar: simplemente no cambia nada.
+    expect((await cliente.from("reservas").update({ estado: "aprobada" }).eq("id", data!.id).select("id")).data).toEqual([]);
+    expect((await cliente.from("reservas").select("estado").eq("id", data!.id).single()).data).toEqual({ estado: "pendiente" });
+
+    const otras = [
+      cliente.from("reservas").insert({ motivo: "Mantenimiento", periodo: periodo(46) }),
+      cliente.from("reservas").insert({ motivo: "Partido", periodo: periodo(46), estado: "aprobada" }),
+      cliente.from("reservas").insert({ motivo: "Partido", periodo: periodo(46), nota_directiva: "x" }),
+      cliente.from("franjas").insert({ inicio: "20:00", fin: "22:00" }),
+    ];
+    for (const { error } of await Promise.all(otras)) expect(error?.code).toBe("42501");
+    expect((await cliente.from("franjas").delete().gt("id", 0).select("id")).data).toEqual([]);
+  } finally {
+    await cliente.rpc("cancelar_reserva", { reserva: data!.id });
+  }
 });

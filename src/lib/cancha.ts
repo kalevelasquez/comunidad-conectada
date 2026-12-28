@@ -9,6 +9,15 @@ const DIAS_RESERVABLES = 60;
 /** Motivos que puede elegir un vecino. «Mantenimiento» es solo de la directiva. */
 export const motivos = ["Partido", "Entreno", "Torneo", "Evento comunal"] as const;
 
+/** Para completar frases como «reservada para un partido». */
+export const motivoEnFrase: Record<Database["public"]["Enums"]["motivo_reserva"], string> = {
+  Partido: "un partido",
+  Entreno: "un entreno",
+  Torneo: "un torneo",
+  "Evento comunal": "un evento comunal",
+  Mantenimiento: "mantenimiento",
+};
+
 export type Franja = Database["public"]["Tables"]["franjas"]["Row"];
 type Ocupado = Database["public"]["Functions"]["horarios_ocupados"]["Returns"][number];
 
