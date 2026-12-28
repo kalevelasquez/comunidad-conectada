@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
+import { Cargando } from "@/components/cargando";
 import { Ayuda } from "@/components/ayuda";
 import { BotonEnlace } from "@/components/boton";
 import { Estado } from "@/components/estado";
@@ -14,11 +15,11 @@ import { crearClienteServidor } from "@/lib/supabase/servidor";
 export default function PaginaInicio() {
   return (
     <>
-      <Suspense fallback={<Portada titulo="Reserva la cancha" texto="Buscando las horas libres…" />}>
+      <Suspense fallback={<Portada titulo="Reserva la cancha" texto="Buscando las horas libres…" cargando />}>
         <CanchaHoy />
       </Suspense>
       <div className="grid grid-cols-1 gap-4 px-[18px] pt-5 lg:grid-cols-2 lg:gap-9 lg:px-0 lg:pt-8">
-        <Suspense fallback={<Tarjeta>Buscando avisos y eventos…</Tarjeta>}>
+        <Suspense fallback={<Cargando>Buscando avisos y eventos…</Cargando>}>
           <Novedades />
         </Suspense>
       </div>
@@ -43,14 +44,15 @@ export default function PaginaInicio() {
   );
 }
 
-function Portada({ titulo, texto, children }: { titulo: string; texto: string; children?: ReactNode }) {
+function Portada({ titulo, texto, cargando, children }: { titulo: string; texto: string; cargando?: boolean; children?: ReactNode }) {
   return (
     <div className={children ? "lg:mb-2" : undefined}>
       <div className="sobre-oscuro overflow-hidden rounded-b-encabezado bg-azul text-blanco lg:grid lg:grid-cols-2 lg:items-center lg:gap-8 lg:rounded-encabezado lg:p-8 lg:pb-20">
         <div className="px-[22px] pt-6.5 lg:px-4 lg:pt-0">
           <p className="font-titulo font-semibold lg:hidden">Comunidad Conectada</p>
           <p className="mb-5 lg:hidden">Parcelación California</p>
-          <h1 className="text-titulo lg:text-[3.125rem]">{titulo}</h1>
+          {/* Mientras carga, reserva las 3 líneas que casi siempre ocupa el título. */}
+          <h1 className={`text-titulo lg:text-[3.125rem] ${cargando ? "min-h-[3.6em]" : ""}`}>{titulo}</h1>
           <p className="mt-2 lg:text-[1.3125rem]">{texto}</p>
           <BotonEnlace href="/cancha" className="mt-5 w-full lg:mt-7 lg:w-auto lg:px-10">
             Reservar la cancha
@@ -59,6 +61,7 @@ function Portada({ titulo, texto, children }: { titulo: string; texto: string; c
         <Paisaje className="mt-4 h-50 w-full lg:mt-0 lg:h-95 lg:rounded-encabezado lg:bg-[#2c62e6]" />
       </div>
       {children}
+      {cargando ? <div className="hidden h-39 lg:block" /> : null}
     </div>
   );
 }

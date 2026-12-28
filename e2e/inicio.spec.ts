@@ -18,6 +18,7 @@ test("se puede instalar en el teléfono", async ({ page, request }) => {
   for (const { src } of manifiesto.icons) expect((await request.get(src)).headers()["content-type"]).toBe("image/png");
 
   await page.goto("/");
+  await esperarGuardado(page); // Así la página ya está lista para recibir el aviso.
   // Chrome avisa que se puede instalar en cualquier momento: aquí se imita ese aviso.
   await page.evaluate(() => {
     const aviso = new Event("beforeinstallprompt", { cancelable: true });

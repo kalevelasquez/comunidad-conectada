@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { z } from "zod";
+import { Cargando } from "@/components/cargando";
 import { BotonEnlace } from "@/components/boton";
 import { Encabezado } from "@/components/encabezado";
 import { Estado } from "@/components/estado";
@@ -24,7 +25,7 @@ export const metadata: Metadata = { title: "Panel de la directiva" };
 
 export default function PaginaDirectiva({ searchParams }: PageProps<"/directiva">) {
   return (
-    <Suspense fallback={<Marco titulo="Panel de la directiva">{<Tarjeta>Un momento…</Tarjeta>}</Marco>}>
+    <Suspense fallback={<Marco titulo="Panel de la directiva"><Cargando /></Marco>}>
       <Panel searchParams={searchParams} />
     </Suspense>
   );
@@ -150,6 +151,9 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
           </BotonEnlace>
           <BotonEnlace href="/directiva/reporte" variante="secundario">
             Reporte del mes
+          </BotonEnlace>
+          <BotonEnlace href="/directiva/respaldo" variante="secundario">
+            Copia de seguridad
           </BotonEnlace>
           <BotonEnlace href="/directiva/avisos" variante="secundario">
             Administrar avisos

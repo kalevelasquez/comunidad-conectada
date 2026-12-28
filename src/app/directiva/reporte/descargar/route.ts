@@ -4,19 +4,7 @@ import { accesoDirectiva } from "@/lib/directiva";
 import { instante } from "@/lib/fechas";
 import { crearCsv, rangoDelMes, type Dato } from "@/lib/reporte";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
-
-const POR_VEZ = 1000;
-
-/** La base entrega 1000 filas como máximo: se piden por partes hasta terminar. */
-async function todas<T>(pedir: (desde: number, hasta: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>) {
-  const filas: T[] = [];
-  for (;;) {
-    const { data, error } = await pedir(filas.length, filas.length + POR_VEZ - 1);
-    if (error || !data) throw new Error(`No se pudo crear el reporte: ${error?.message}`);
-    filas.push(...data);
-    if (data.length < POR_VEZ) return filas;
-  }
-}
+import { todas } from "@/lib/todas";
 
 const palabra = (estado: string) => `${estado[0].toUpperCase()}${estado.slice(1)}`;
 

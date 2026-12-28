@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Cargando } from "@/components/cargando";
 import { Ayuda } from "@/components/ayuda";
 import { Encabezado } from "@/components/encabezado";
 import { Filtros } from "@/components/filtros";
@@ -16,7 +17,7 @@ export default function PaginaEventos({ searchParams }: PageProps<"/eventos">) {
     <>
       <Encabezado titulo="Partidos y eventos" descripcion="Lo que viene en la comunidad." />
       <div className="px-[20px] pt-5 lg:px-0 lg:pt-7.5">
-        <Suspense fallback={<Tarjeta>Buscando los eventos…</Tarjeta>}>
+        <Suspense fallback={<Cargando>Buscando los eventos…</Cargando>}>
           <Eventos searchParams={searchParams} />
         </Suspense>
       </div>

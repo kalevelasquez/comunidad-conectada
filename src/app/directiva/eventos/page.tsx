@@ -45,6 +45,7 @@ async function Contenido({ searchParams }: Pick<PageProps<"/directiva/eventos">,
     <>
       {guardado ? <Listo>Listo, guardamos los eventos.</Listo> : null}
       <BotonEnlace href="/directiva/eventos/nuevo">Agregar un evento</BotonEnlace>
+      <h2 className="text-subtitulo">Próximos eventos</h2>
       {eventos.data.length === 0 ? <Tarjeta>No hay eventos próximos.</Tarjeta> : null}
       {eventos.data.map((evento) => {
         const enlace = apartar(evento);

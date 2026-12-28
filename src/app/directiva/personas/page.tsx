@@ -47,6 +47,7 @@ async function Contenido({ searchParams }: Pick<PageProps<"/directiva/personas">
   return (
     <>
       {guardado ? <Listo>Listo, el cambio quedó guardado.</Listo> : null}
+      <h2 className="text-subtitulo">Quiénes tienen acceso</h2>
       {directiva.data.map((p) => (
         <Tarjeta key={p.id} className="grid gap-3">
           <Persona {...p} />

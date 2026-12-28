@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Cargando } from "@/components/cargando";
 import { Ayuda } from "@/components/ayuda";
 import { BotonEnlace } from "@/components/boton";
 import { Encabezado } from "@/components/encabezado";
@@ -17,7 +18,7 @@ export default function PaginaAvisos({ searchParams }: PageProps<"/avisos">) {
     <>
       <Encabezado titulo="Avisos" descripcion="Revisados por la directiva." />
       <div className="grid grid-cols-1 gap-4 px-[20px] pt-5 lg:px-0 lg:pt-7.5">
-        <Suspense fallback={<Tarjeta>Buscando los avisos…</Tarjeta>}>
+        <Suspense fallback={<Cargando>Buscando los avisos…</Cargando>}>
           <Avisos searchParams={searchParams} />
         </Suspense>
         <BotonEnlace href="/avisos/proponer" className="lg:hidden">

@@ -10,3 +10,12 @@ export function entornoSupabase() {
   }
   return { url, clave };
 }
+
+/**
+ * La sesión solo la usa el servidor: con httpOnly, ningún código de la página puede leerla.
+ * "secure" exige HTTPS, que en la computadora de desarrollo no hay.
+ */
+export const cookiesDeSesion = {
+  httpOnly: true,
+  secure: Boolean(process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://")),
+};

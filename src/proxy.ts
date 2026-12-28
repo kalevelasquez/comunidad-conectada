@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { entornoSupabase } from "@/lib/supabase/entorno";
+import { cookiesDeSesion, entornoSupabase } from "@/lib/supabase/entorno";
 
 /**
  * Renueva la sesión antes de cada página. No decide permisos: eso lo hacen
@@ -11,6 +11,7 @@ export async function proxy(request: NextRequest) {
   const { url, clave } = entornoSupabase();
 
   const supabase = createServerClient(url, clave, {
+    cookieOptions: cookiesDeSesion,
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(nuevas, encabezados) {

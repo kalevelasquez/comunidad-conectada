@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Cargando } from "@/components/cargando";
 import { Ayuda } from "@/components/ayuda";
 import { Boton, BotonEnlace } from "@/components/boton";
 import { Encabezado } from "@/components/encabezado";
@@ -18,7 +19,7 @@ export default function PaginaEntrar({ searchParams }: PageProps<"/entrar">) {
     <>
       <Encabezado titulo="Mi cuenta" descripcion="Para pedir la cancha y proponer avisos." />
       <div className="grid grid-cols-1 gap-4 px-[20px] pt-5 lg:mx-auto lg:max-w-2xl lg:px-0 lg:pt-7.5">
-        <Suspense fallback={<Tarjeta>Un momento…</Tarjeta>}>
+        <Suspense fallback={<Cargando>Un momento…</Cargando>}>
           <Contenido searchParams={searchParams} />
         </Suspense>
         <Ayuda />

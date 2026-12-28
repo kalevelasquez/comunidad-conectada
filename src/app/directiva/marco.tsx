@@ -1,7 +1,7 @@
 import { Suspense, type ReactNode } from "react";
+import { Cargando } from "@/components/cargando";
 import { BotonEnlace } from "@/components/boton";
 import { Encabezado } from "@/components/encabezado";
-import { Tarjeta } from "@/components/tarjeta";
 import { accesoDirectiva } from "@/lib/directiva";
 import { SinPermiso } from "./sin-permiso";
 
@@ -13,7 +13,7 @@ export function PaginaPanel({ ruta, titulo, descripcion, angosto, children }: Pr
     <>
       <Encabezado tono="noche" titulo={titulo} descripcion={descripcion} />
       <div className={`grid grid-cols-1 gap-4 px-[20px] pt-5 lg:px-0 lg:pt-7.5 ${angosto ? "lg:mx-auto lg:w-full lg:max-w-3xl" : ""}`}>
-        <Suspense fallback={<Tarjeta>Un momento…</Tarjeta>}>
+        <Suspense fallback={<Cargando>Un momento…</Cargando>}>
           <SoloDirectiva ruta={ruta}>{children}</SoloDirectiva>
         </Suspense>
         <BotonEnlace href="/directiva" variante="secundario" className={`print:hidden ${angosto ? "" : "lg:justify-self-start"}`}>

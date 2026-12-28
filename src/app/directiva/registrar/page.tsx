@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Cargando } from "@/components/cargando";
 import { BotonEnlace } from "@/components/boton";
 import { CambiarDias } from "@/components/cambiar-dias";
 import { Encabezado } from "@/components/encabezado";
 import { ReiniciarAlSalir } from "@/components/reiniciar-al-salir";
 import { Reserva } from "@/components/reserva";
-import { Tarjeta } from "@/components/tarjeta";
 import { cargarCalendario } from "@/lib/calendario";
 import { accesoDirectiva } from "@/lib/directiva";
 import { registrarEnPersona } from "../acciones";
@@ -23,7 +23,7 @@ export default function PaginaRegistrar({ searchParams }: PageProps<"/directiva/
         descripcion="Para quien la pidió en persona. Queda aprobada de una vez."
       />
       <div className="grid grid-cols-1 gap-6 px-[20px] pt-5 lg:px-0 lg:pt-7.5">
-        <Suspense fallback={<Tarjeta>Buscando las horas libres…</Tarjeta>}>
+        <Suspense fallback={<Cargando>Buscando las horas libres…</Cargando>}>
           <Contenido searchParams={searchParams} />
         </Suspense>
         <BotonEnlace href="/directiva" variante="secundario" className="lg:justify-self-start">

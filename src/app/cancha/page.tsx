@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Cargando } from "@/components/cargando";
 import { Ayuda } from "@/components/ayuda";
 import { BotonEnlace } from "@/components/boton";
 import { CambiarDias } from "@/components/cambiar-dias";
 import { Encabezado } from "@/components/encabezado";
 import { Reserva } from "@/components/reserva";
-import { Tarjeta } from "@/components/tarjeta";
 import { cargarCalendario } from "@/lib/calendario";
 import { solicitarReserva } from "./acciones";
 
@@ -19,7 +19,7 @@ export default function PaginaCancha({ searchParams }: PageProps<"/cancha">) {
     <>
       <Encabezado titulo="Reservar la cancha" descripcion="Elige una hora libre. Son 3 pasos." />
       <div className="grid grid-cols-1 gap-6 px-[20px] pt-5 lg:px-0 lg:pt-7.5">
-        <Suspense fallback={<Tarjeta>Buscando las horas libres…</Tarjeta>}>
+        <Suspense fallback={<Cargando>Buscando las horas libres…</Cargando>}>
           <Calendario searchParams={searchParams} />
         </Suspense>
         <BotonEnlace href="/mis-solicitudes" variante="secundario" className="lg:justify-self-start">

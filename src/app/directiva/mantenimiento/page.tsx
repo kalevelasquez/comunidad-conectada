@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Form from "next/form";
 import { Suspense } from "react";
+import { Cargando } from "@/components/cargando";
 import { Boton, BotonEnlace } from "@/components/boton";
 import { Campo } from "@/components/campo";
 import { Encabezado } from "@/components/encabezado";
@@ -26,7 +27,7 @@ export default function PaginaMantenimiento({ searchParams }: PageProps<"/direct
         descripcion="Por mantenimiento. Nadie podrá pedir esas horas."
       />
       <div className="grid grid-cols-1 gap-4 px-[20px] pt-5 lg:mx-auto lg:max-w-3xl lg:px-0 lg:pt-7.5">
-        <Suspense fallback={<Tarjeta>Un momento…</Tarjeta>}>
+        <Suspense fallback={<Cargando>Un momento…</Cargando>}>
           <Contenido searchParams={searchParams} />
         </Suspense>
         <BotonEnlace href="/directiva" variante="secundario">

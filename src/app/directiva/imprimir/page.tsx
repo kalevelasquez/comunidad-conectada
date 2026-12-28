@@ -39,7 +39,7 @@ async function Contenido({ searchParams }: Pick<PageProps<"/directiva/imprimir">
         ) : null}
       </div>
       <p className="print:hidden">No lleva nombres ni teléfonos de los vecinos.</p>
-      <article className="hoja overflow-x-auto rounded-tarjeta bg-blanco p-[18px] shadow-tarjeta print:overflow-visible print:rounded-none print:p-0 print:shadow-none">
+      <article tabIndex={0} aria-label="Hoja para imprimir" className="hoja overflow-x-auto rounded-tarjeta bg-blanco p-[18px] shadow-tarjeta print:overflow-visible print:rounded-none print:p-0 print:shadow-none">
         <h2 className="text-subtitulo">Cancha de Parcelación California</h2>
         <p className="font-bold">{textoRango(dias[0].dia, ultimo.dia)}</p>
         <table className="mt-3 w-full border-collapse text-center text-nota">

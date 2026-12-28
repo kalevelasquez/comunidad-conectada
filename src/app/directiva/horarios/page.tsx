@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Cargando } from "@/components/cargando";
 import { BotonEnlace } from "@/components/boton";
 import { Campo } from "@/components/campo";
 import { Encabezado } from "@/components/encabezado";
@@ -19,7 +20,7 @@ export default function PaginaHorarios({ searchParams }: PageProps<"/directiva/h
     <>
       <Encabezado tono="noche" titulo="Horarios de la cancha" descripcion="Las horas que los vecinos pueden pedir." />
       <div className="grid grid-cols-1 gap-4 px-[20px] pt-5 lg:mx-auto lg:max-w-3xl lg:px-0 lg:pt-7.5">
-        <Suspense fallback={<Tarjeta>Un momento…</Tarjeta>}>
+        <Suspense fallback={<Cargando>Un momento…</Cargando>}>
           <Contenido searchParams={searchParams} />
         </Suspense>
         <BotonEnlace href="/directiva" variante="secundario">
