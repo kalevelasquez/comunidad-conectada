@@ -7,9 +7,13 @@ import { Estado } from "@/components/estado";
 import { Tarjeta } from "@/components/tarjeta";
 import { cargarCalendario } from "@/lib/calendario";
 import { accesoDirectiva, reservaPorId, reservasEntre, type ReservaDirectiva } from "@/lib/directiva";
+import { enElSalvador } from "@/lib/fechas";
+import { avisoPorId, avisosDirectiva, type AvisoDirectiva } from "@/lib/publicaciones";
 import { salir } from "../entrar/acciones";
+import { aprobarAviso, deshacerAviso, rechazarAviso } from "./avisos/acciones";
 import { Deshacer, Quitar, Revisar } from "./decisiones";
 import { SinPermiso } from "./sin-permiso";
+import { TarjetaAvisoDirectiva } from "./tarjeta-aviso-directiva";
 import { describir, TarjetaReserva } from "./tarjeta-reserva";
 
 export const metadata: Metadata = { title: "Panel de la directiva" };
@@ -37,7 +41,7 @@ function Marco({ titulo, descripcion, esquina, children }: { titulo: string; des
 }
 
 async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchParams">) {
-  const [{ hecho }, perfil] = await Promise.all([searchParams, accesoDirectiva("/directiva")]);
+  const [{ hecho, aviso: avisoHecho }, perfil] = await Promise.all([searchParams, accesoDirectiva("/directiva")]);
   if (!perfil) {
     return (
       <Marco titulo="Panel de la directiva">
@@ -48,22 +52,24 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
 
   const ahora = new Date();
   const idHecho = z.uuid().safeParse(hecho);
-  const [todas, calendario, reciente] = await Promise.all([
+  const idAviso = z.uuid().safeParse(avisoHecho);
+  const [todas, calendario, reciente, propuestos, avisoReciente] = await Promise.all([
     reservasEntre(ahora, null, ["pendiente", "aprobada", "rechazada"]),
     cargarCalendario({}),
     idHecho.success ? reservaPorId(idHecho.data) : null,
+    avisosDirectiva(["pendiente"]),
+    idAviso.success ? avisoPorId(idAviso.data) : null,
   ]);
   const futuras = todas.filter((r) => r.inicio > ahora);
   const pendientes = futuras.filter((r) => r.estado === "pendiente");
   const aprobadas = futuras.filter((r) => r.estado === "aprobada");
   const rechazadas = futuras.filter((r) => r.estado === "rechazada");
 
+  const hoy = enElSalvador(ahora).dia;
+  const avisos = propuestos.filter((a) => a.vence_el >= hoy);
+  const total = pendientes.length + avisos.length;
   const titulo =
-    pendientes.length === 0
-      ? "Nada por revisar"
-      : pendientes.length === 1
-        ? "1 solicitud por revisar"
-        : `${pendientes.length} solicitudes por revisar`;
+    total === 0 ? "Nada por revisar" : total === 1 ? "1 solicitud por revisar" : `${total} solicitudes por revisar`;
 
   return (
     <Marco
@@ -80,12 +86,18 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:items-start lg:gap-9">
         <div className="grid grid-cols-1 gap-4">
           {reciente ? <Hecho reserva={reciente} /> : null}
+          {avisoReciente ? <AvisoHecho aviso={avisoReciente} /> : null}
           <h2 className="sr-only">Por revisar</h2>
-          {pendientes.length === 0 ? <Tarjeta>Las solicitudes nuevas de los vecinos aparecerán aquí.</Tarjeta> : null}
+          {total === 0 ? <Tarjeta>Las solicitudes nuevas de los vecinos aparecerán aquí.</Tarjeta> : null}
           {pendientes.map((r) => (
             <TarjetaReserva key={r.id} reserva={r}>
               <Revisar id={r.id} descripcion={describir(r)} conAprobar />
             </TarjetaReserva>
+          ))}
+          {avisos.map((a) => (
+            <TarjetaAvisoDirectiva key={a.id} aviso={a}>
+              <Revisar id={a.id} descripcion={`Aviso, ${a.titulo}`} conAprobar alAprobar={aprobarAviso} alRechazar={rechazarAviso} />
+            </TarjetaAvisoDirectiva>
           ))}
         </div>
 
@@ -115,6 +127,15 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
           </BotonEnlace>
           <BotonEnlace href="/directiva/horarios" variante="secundario">
             Cambiar los horarios
+          </BotonEnlace>
+          <BotonEnlace href="/directiva/avisos" variante="secundario">
+            Administrar avisos
+          </BotonEnlace>
+          <BotonEnlace href="/directiva/eventos" variante="secundario">
+            Administrar eventos
+          </BotonEnlace>
+          <BotonEnlace href="/directiva/personas" variante="secundario">
+            Personas de la directiva
           </BotonEnlace>
         </aside>
       </div>
@@ -160,6 +181,25 @@ function Hecho({ reserva: r }: { reserva: ReservaDirectiva }) {
         <strong>{frase}:</strong> {describir(r)}.
       </p>
       {r.estado === "aprobada" || r.estado === "rechazada" ? <CorregirEnBlanco reserva={r} /> : null}
+    </div>
+  );
+}
+
+function AvisoHecho({ aviso: a }: { aviso: AvisoDirectiva }) {
+  const frase = {
+    aprobado: "Publicaste el aviso",
+    rechazado: "Rechazaste el aviso",
+    pendiente: "El aviso volvió a quedar por revisar",
+    retirado: "Retiraste el aviso",
+  }[a.estado];
+  return (
+    <div className="grid gap-3 rounded-tarjeta bg-azul-claro p-[18px] [&_button]:bg-blanco">
+      <p role="status">
+        <strong>{frase}:</strong> {a.titulo}.
+      </p>
+      {a.estado === "aprobado" || a.estado === "rechazado" ? (
+        <Deshacer id={a.id} descripcion={a.titulo} accion={deshacerAviso} />
+      ) : null}
     </div>
   );
 }

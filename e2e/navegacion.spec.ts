@@ -29,7 +29,7 @@ test("el menú está abajo en el teléfono y arriba en la computadora", async ({
 });
 
 test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
-  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar"]) {
+  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer"]) {
     await page.goto(ruta);
     for (const enlace of await page.locator("nav a:visible, main a:visible, main button:visible, main label:has(input):visible, main input:not([type=radio]):visible").all()) {
       expect((await enlace.boundingBox())!.height).toBeGreaterThanOrEqual(52);
@@ -40,7 +40,7 @@ test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
 test("con la letra al 200 % nada se sale de la pantalla ni queda tapado", async ({ page }, info) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32 } });
-  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar"]) {
+  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer"]) {
     await page.goto(ruta);
     const medidas = await page.evaluate(() => ({
       letra: getComputedStyle(document.documentElement).fontSize,

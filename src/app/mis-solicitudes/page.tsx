@@ -8,6 +8,7 @@ import { Estado, type NombreEstado } from "@/components/estado";
 import { Tarjeta } from "@/components/tarjeta";
 import { enlaceEntrar } from "@/lib/acceso";
 import { leerPeriodo, textoPeriodo } from "@/lib/cancha";
+import { enElSalvador } from "@/lib/fechas";
 import { obtenerPerfil } from "@/lib/sesion";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import type { Database } from "@/lib/supabase/tipos";
@@ -36,6 +37,13 @@ const estados: Record<Database["public"]["Enums"]["estado_reserva"], NombreEstad
   cancelada: "cancelada",
 };
 
+const estadosAviso: Record<Database["public"]["Enums"]["estado_publicacion"], NombreEstado> = {
+  pendiente: "en-revision",
+  aprobado: "publicado",
+  rechazado: "rechazado",
+  retirado: "retirado",
+};
+
 async function Solicitudes({ searchParams }: Pick<PageProps<"/mis-solicitudes">, "searchParams">) {
   const [{ enviada }, perfil] = await Promise.all([searchParams, obtenerPerfil()]);
   if (!perfil) redirect(enlaceEntrar("/mis-solicitudes"));
@@ -49,6 +57,14 @@ async function Solicitudes({ searchParams }: Pick<PageProps<"/mis-solicitudes">,
     .eq("usuario_id", perfil.id)
     .order("periodo", { ascending: false })
     .limit(50);
+  const avisos = await supabase
+    .from("avisos")
+    .select("id, titulo, estado, vence_el, nota_directiva")
+    .eq("autor_id", perfil.id)
+    .order("creado_en", { ascending: false })
+    .limit(30);
+  if (avisos.error) throw new Error(`No se pudieron leer los avisos: ${avisos.error.message}`);
+  const hoy = enElSalvador(ahora).dia;
   if (error) throw new Error(`No se pudieron leer las solicitudes: ${error.message}`);
 
   const reservas = data.map((reserva) => {
@@ -63,7 +79,7 @@ async function Solicitudes({ searchParams }: Pick<PageProps<"/mis-solicitudes">,
     <>
       {enviada ? (
         <p role="status" className="rounded-tarjeta bg-azul-claro p-[18px] font-bold">
-          Enviamos tu solicitud. La directiva la va a revisar y verás la respuesta aquí.
+          {enviada === "aviso" ? "Enviamos tu aviso." : "Enviamos tu solicitud."} La directiva va a revisar lo que pediste y verás la respuesta aquí.
         </p>
       ) : null}
       <h2 className="text-subtitulo">Próximas reservas</h2>
@@ -72,7 +88,21 @@ async function Solicitudes({ searchParams }: Pick<PageProps<"/mis-solicitudes">,
       ))}
       {vigentes.length === 0 ? <Tarjeta>No tienes reservas próximas.</Tarjeta> : null}
       <BotonEnlace href="/cancha">Reservar la cancha</BotonEnlace>
-      {anteriores.length > 0 ? <h2 className="mt-2 text-subtitulo">Anteriores</h2> : null}
+      {avisos.data.length > 0 ? <h2 className="mt-2 text-subtitulo">Mis avisos</h2> : null}
+      {avisos.data.map((a) => (
+        <Tarjeta key={a.id} className="grid gap-2">
+          <h3 className="text-texto wrap-break-word">{a.titulo}</h3>
+          <p className="font-bold text-texto-suave">
+            <Estado nombre={a.vence_el < hoy && a.estado !== "rechazado" ? "vencido" : estadosAviso[a.estado]} />
+          </p>
+          {a.nota_directiva ? (
+            <p>
+              <strong>La directiva dice:</strong> {a.nota_directiva}
+            </p>
+          ) : null}
+        </Tarjeta>
+      ))}
+      {anteriores.length > 0 ? <h2 className="mt-2 text-subtitulo">Reservas anteriores</h2> : null}
       {anteriores.map((reserva) => (
         <Solicitud key={reserva.id} {...reserva} />
       ))}

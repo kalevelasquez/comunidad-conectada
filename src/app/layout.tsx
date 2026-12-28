@@ -16,6 +16,8 @@ const atkinson = Atkinson_Hyperlegible({
 });
 
 export const metadata: Metadata = {
+  // Las vistas previas de WhatsApp y Facebook necesitan direcciones completas.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
     default: "Comunidad Conectada",
     template: "%s | Comunidad Conectada",

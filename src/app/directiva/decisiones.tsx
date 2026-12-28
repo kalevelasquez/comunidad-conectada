@@ -14,13 +14,13 @@ type Props = {
   quedarse?: boolean;
 };
 
-function BotonAccion({
+export function BotonAccion({
   id, descripcion, quedarse, accion, variante, children,
 }: Props & { accion: Accion; variante: "principal" | "secundario"; children: string }) {
   const [estado, enviar, enviando] = useActionState(accion, {});
   return (
     <form action={enviar} className="grid content-start gap-3">
-      <input type="hidden" name="reserva" value={id} />
+      <input type="hidden" name="id" value={id} />
       {quedarse ? <input type="hidden" name="quedarse" value="si" /> : null}
       <Boton type="submit" variante={variante} disabled={enviando} aria-label={`${children}: ${descripcion}`}>
         {enviando ? "Guardando…" : children}
@@ -30,8 +30,8 @@ function BotonAccion({
   );
 }
 
-export const Deshacer = (props: Props) => (
-  <BotonAccion {...props} accion={deshacer} variante="secundario">Deshacer</BotonAccion>
+export const Deshacer = ({ accion = deshacer, ...props }: Props & { accion?: Accion }) => (
+  <BotonAccion {...props} accion={accion} variante="secundario">Deshacer</BotonAccion>
 );
 
 export const Quitar = (props: Props) => (
@@ -40,11 +40,11 @@ export const Quitar = (props: Props) => (
 
 /** Rechazar abre el motivo antes de enviar. Al lado puede ir «Aprobar». */
 export function Revisar({
-  id, descripcion, conAprobar, notaInicial = "", quedarse,
-}: Props & { conAprobar?: boolean; notaInicial?: string }) {
+  id, descripcion, conAprobar, notaInicial = "", quedarse, alAprobar = aprobar, alRechazar = rechazar,
+}: Props & { conAprobar?: boolean; notaInicial?: string; alAprobar?: Accion; alRechazar?: Accion }) {
   const [rechazando, setRechazando] = useState(false);
   const [nota, setNota] = useState(notaInicial);
-  const [estado, enviar, enviando] = useActionState(rechazar, {});
+  const [estado, enviar, enviando] = useActionState(alRechazar, {});
   const idNota = useId();
 
   if (!rechazando) {
@@ -54,7 +54,7 @@ export function Revisar({
           Rechazar
         </Boton>
         {conAprobar ? (
-          <BotonAccion id={id} descripcion={descripcion} accion={aprobar} variante="principal">
+          <BotonAccion id={id} descripcion={descripcion} accion={alAprobar} variante="principal">
             Aprobar
           </BotonAccion>
         ) : null}
@@ -63,11 +63,11 @@ export function Revisar({
   }
   return (
     <form action={enviar} className="grid gap-3">
-      <input type="hidden" name="reserva" value={id} />
+      <input type="hidden" name="id" value={id} />
       {quedarse ? <input type="hidden" name="quedarse" value="si" /> : null}
       <div>
         <label htmlFor={idNota} className="font-bold">
-          ¿Por qué la rechazas?
+          ¿Por qué no la apruebas?
         </label>
         <p id={`${idNota}-ayuda`} className="text-nota text-texto-suave">
           El vecino leerá este motivo. Puedes dejarlo vacío.

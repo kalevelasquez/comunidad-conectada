@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { BotonEnlace } from "@/components/boton";
 import { CambiarDias } from "@/components/cambiar-dias";
 import { Encabezado } from "@/components/encabezado";
+import { ReiniciarAlSalir } from "@/components/reiniciar-al-salir";
 import { Reserva } from "@/components/reserva";
 import { Tarjeta } from "@/components/tarjeta";
 import { cargarCalendario } from "@/lib/calendario";
@@ -37,24 +38,27 @@ async function Contenido({ searchParams }: Pick<PageProps<"/directiva/registrar"
   if (!(await accesoDirectiva("/directiva/registrar"))) return <SinPermiso />;
   const { dias, anterior, siguiente, inicial } = await cargarCalendario(await searchParams);
   return (
-    <Reserva
-      dias={dias}
-      inicial={inicial}
-      accion={registrarEnPersona}
-      textoBoton="Anotar la reserva"
-      tituloResumen="Vas a anotar:"
-      nota="Pide permiso a la persona para guardar su nombre y teléfono."
-      navegacion={
-        <CambiarDias
-          ruta="/directiva/registrar"
-          primero={dias[0].dia}
-          ultimo={dias[dias.length - 1].dia}
-          anterior={anterior}
-          siguiente={siguiente}
-        />
-      }
-    >
-      <Contacto />
-    </Reserva>
+    <ReiniciarAlSalir>
+      <Reserva
+        key={`${inicial.dia}|${inicial.franja}|${inicial.motivo}`}
+        dias={dias}
+        inicial={inicial}
+        accion={registrarEnPersona}
+        textoBoton="Anotar la reserva"
+        tituloResumen="Vas a anotar:"
+        nota="Pide permiso a la persona para guardar su nombre y teléfono."
+        navegacion={
+          <CambiarDias
+            ruta="/directiva/registrar"
+            primero={dias[0].dia}
+            ultimo={dias[dias.length - 1].dia}
+            anterior={anterior}
+            siguiente={siguiente}
+          />
+        }
+      >
+        <Contacto />
+      </Reserva>
+    </ReiniciarAlSalir>
   );
 }

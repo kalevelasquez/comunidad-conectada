@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "avisos": {
                   Row: {
-                    "autor_id": string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en": string,"destacado": boolean,"estado": Database["public"]['Enums']["estado_publicacion"],"fecha": string | null,"id": string,"texto": string,"titulo": string,"vence_el": string
+                    "autor_id": string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en": string,"destacado": boolean,"estado": Database["public"]['Enums']["estado_publicacion"],"fecha": string | null,"id": string,"nota_directiva": string | null,"texto": string,"titulo": string,"vence_el": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "autor_id"?: string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"texto": string,"titulo": string,"vence_el": string
+                    "autor_id"?: string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"nota_directiva"?: string | null,"texto": string,"titulo": string,"vence_el": string
                   }
                   Update: {
-                    "autor_id"?: string | null,"categoria"?: Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"texto"?: string,"titulo"?: string,"vence_el"?: string
+                    "autor_id"?: string | null,"categoria"?: Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"nota_directiva"?: string | null,"texto"?: string,"titulo"?: string,"vence_el"?: string
                   }
                   Relationships: [
                     {
@@ -73,14 +73,14 @@ isOneToOne: false
                   ]
                 },"lugares": {
                   Row: {
-                    "creado_en": string,"direccion": string,"dueno_autoriza": boolean,"estado": Database["public"]['Enums']["estado_publicacion"],"horario": string,"id": string,"lat": number,"lng": number,"nombre": string,"propuesto_por": string | null,"revisado_el": string | null,"telefono": string,"tipo": Database["public"]['Enums']["tipo_lugar"]
+                    "creado_en": string,"direccion": string,"dueno_autoriza": boolean,"estado": Database["public"]['Enums']["estado_publicacion"],"horario": string,"id": string,"lat": number,"lng": number,"nombre": string,"nota_directiva": string | null,"propuesto_por": string | null,"revisado_el": string | null,"telefono": string,"tipo": Database["public"]['Enums']["tipo_lugar"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "creado_en"?: string,"direccion"?: string,"dueno_autoriza"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"horario"?: string,"id"?: string,"lat": number,"lng": number,"nombre": string,"propuesto_por"?: string | null,"revisado_el"?: string | null,"telefono"?: string,"tipo": Database["public"]['Enums']["tipo_lugar"]
+                    "creado_en"?: string,"direccion"?: string,"dueno_autoriza"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"horario"?: string,"id"?: string,"lat": number,"lng": number,"nombre": string,"nota_directiva"?: string | null,"propuesto_por"?: string | null,"revisado_el"?: string | null,"telefono"?: string,"tipo": Database["public"]['Enums']["tipo_lugar"]
                   }
                   Update: {
-                    "creado_en"?: string,"direccion"?: string,"dueno_autoriza"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"horario"?: string,"id"?: string,"lat"?: number,"lng"?: number,"nombre"?: string,"propuesto_por"?: string | null,"revisado_el"?: string | null,"telefono"?: string,"tipo"?: Database["public"]['Enums']["tipo_lugar"]
+                    "creado_en"?: string,"direccion"?: string,"dueno_autoriza"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"horario"?: string,"id"?: string,"lat"?: number,"lng"?: number,"nombre"?: string,"nota_directiva"?: string | null,"propuesto_por"?: string | null,"revisado_el"?: string | null,"telefono"?: string,"tipo"?: Database["public"]['Enums']["tipo_lugar"]
                   }
                   Relationships: [
                     {

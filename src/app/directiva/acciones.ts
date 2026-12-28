@@ -18,7 +18,7 @@ const sinConexion = "No se pudo guardar. Revisa tu internet y prueba otra vez.";
 const cambio = "Esta reserva cambió mientras la veías. Revísala otra vez.";
 
 const esquemaDecision = z.object({
-  reserva: z.uuid(),
+  id: z.uuid(),
   nota: z.string().trim().max(300, "Escribe un motivo más corto, de 300 letras o menos.").optional(),
   quedarse: z.literal("si").optional(),
 });
@@ -30,7 +30,7 @@ async function cambiarEstado(datos: FormData, desde: Estado[], hacia: Estado): P
   if (!(await accesoDirectiva("/directiva"))) return { error: sinPermiso };
   const revisado = esquemaDecision.safeParse(Object.fromEntries(datos));
   if (!revisado.success) return { error: revisado.error.issues[0].message };
-  const { reserva, nota, quedarse } = revisado.data;
+  const { id: reserva, nota, quedarse } = revisado.data;
 
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase

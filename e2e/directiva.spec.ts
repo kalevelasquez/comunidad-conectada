@@ -33,7 +33,7 @@ test("solicitar, rechazar con motivo, deshacer, aprobar y ver la hora ocupada", 
     await page.goto("/directiva");
     await expect(page.getByRole("heading", { level: 1, name: /por revisar/ })).toBeVisible();
     await boton(page, "Rechazar", nombre).click();
-    await page.getByLabel("¿Por qué la rechazas?").fill("Ese día hay torneo.");
+    await page.getByLabel("¿Por qué no la apruebas?").fill("Ese día hay torneo.");
     await page.getByRole("button", { name: "Sí, rechazar" }).click();
     await expect(page.getByRole("status").filter({ hasText: `Rechazaste la solicitud: Partido, ${nombre}` })).toBeVisible();
     expect(await estadoDe(vecino, id)).toEqual({ estado: "rechazada", nota_directiva: "Ese día hay torneo." });
@@ -163,7 +163,7 @@ test("agrega, cambia y borra un horario, sin dejar que se crucen", async ({ page
 test("con la letra al 200 % el panel cabe en la pantalla", async ({ page }) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32 } });
-  for (const ruta of ["/directiva", "/directiva/registrar", "/directiva/mantenimiento", "/directiva/horarios"]) {
+  for (const ruta of ["/directiva", "/directiva/registrar", "/directiva/mantenimiento", "/directiva/horarios", "/directiva/avisos", "/directiva/avisos/nuevo", "/directiva/eventos", "/directiva/eventos/nuevo", "/directiva/personas"]) {
     await page.goto(ruta);
     await expect(page.locator("main button:visible").first()).toBeVisible();
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

@@ -67,6 +67,12 @@ export function textoDia(dia: string): string {
   return `${semana} ${numero} de ${mes}`;
 }
 
+/** «Febrero de 2027» */
+export function textoMes(dia: string): string {
+  const { mes, anio } = partes(dia);
+  return `${mes[0].toUpperCase()}${mes.slice(1)} de ${anio}`;
+}
+
 /** «Del 20 al 25 de febrero de 2027» */
 export function textoRango(desde: string, hasta: string): string {
   const a = partes(desde);

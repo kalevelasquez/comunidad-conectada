@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { esSeccionActual, secciones } from "@/lib/secciones";
 import { Icono, type NombreIcono } from "./icono";
 
@@ -11,8 +12,20 @@ import { Icono, type NombreIcono } from "./icono";
  * principio de la página, para no tapar el contenido.
  */
 export function Menu() {
-  const direccion = usePathname();
+  // En páginas como /avisos/[id] la dirección se conoce al abrirlas. Mientras
+  // tanto se ve el mismo menú, sin sección marcada.
+  return (
+    <Suspense fallback={<Barra direccion="" />}>
+      <BarraActual />
+    </Suspense>
+  );
+}
 
+function BarraActual() {
+  return <Barra direccion={usePathname()} />;
+}
+
+function Barra({ direccion }: { direccion: string }) {
   return (
     <nav
       aria-label="Menú principal"
