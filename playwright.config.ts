@@ -1,15 +1,27 @@
 import { defineConfig } from "@playwright/test";
+import { claveLocal, puerto, supabaseLocal } from "./e2e/apoyo";
 
-const puerto = 3100;
-
-/** Usa el Google Chrome instalado en la computadora. Necesita "npm run build" antes. */
+/**
+ * Usa el Google Chrome instalado y el Supabase LOCAL ("supabase start").
+ * Las direcciones están fijas a propósito: las pruebas nunca tocan el proyecto real.
+ */
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
+  workers: 4,
   use: { baseURL: `http://localhost:${puerto}`, channel: "chrome", locale: "es-SV" },
   projects: [
     { name: "telefono", use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
     { name: "computadora", use: { viewport: { width: 1280, height: 900 } } },
   ],
-  webServer: { command: `npm run start -- --port ${puerto}`, port: puerto },
+  webServer: {
+    command: `npm run build && npm run start -- --port ${puerto}`,
+    port: puerto,
+    timeout: 120_000,
+    env: {
+      NEXT_PUBLIC_SUPABASE_URL: supabaseLocal,
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: claveLocal,
+      NEXT_PUBLIC_SITE_URL: `http://localhost:${puerto}`,
+    },
+  },
 });

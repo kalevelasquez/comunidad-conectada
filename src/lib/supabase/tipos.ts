@@ -1,0 +1,288 @@
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
+          Tables: {
+            "avisos": {
+                  Row: {
+                    "autor_id": string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en": string,"destacado": boolean,"estado": Database["public"]['Enums']["estado_publicacion"],"fecha": string | null,"id": string,"texto": string,"titulo": string,"vence_el": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "autor_id"?: string | null,"categoria": Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"texto": string,"titulo": string,"vence_el": string
+                  }
+                  Update: {
+                    "autor_id"?: string | null,"categoria"?: Database["public"]['Enums']["categoria_aviso"],"creado_en"?: string,"destacado"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"fecha"?: string | null,"id"?: string,"texto"?: string,"titulo"?: string,"vence_el"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "avisos_autor_id_fkey"
+      columns: ["autor_id"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"eventos": {
+                  Row: {
+                    "creado_en": string,"id": string,"inicio": string,"lugar": string,"tipo": Database["public"]['Enums']["tipo_evento"],"titulo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"id"?: string,"inicio": string,"lugar": string,"tipo": Database["public"]['Enums']["tipo_evento"],"titulo": string
+                  }
+                  Update: {
+                    "creado_en"?: string,"id"?: string,"inicio"?: string,"lugar"?: string,"tipo"?: Database["public"]['Enums']["tipo_evento"],"titulo"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"franjas": {
+                  Row: {
+                    "fin": string,"id": number,"inicio": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "fin": string,"id"?: never,"inicio": string
+                  }
+                  Update: {
+                    "fin"?: string,"id"?: never,"inicio"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"lugares": {
+                  Row: {
+                    "creado_en": string,"direccion": string,"dueno_autoriza": boolean,"estado": Database["public"]['Enums']["estado_publicacion"],"horario": string,"id": string,"lat": number,"lng": number,"nombre": string,"propuesto_por": string | null,"revisado_el": string | null,"telefono": string,"tipo": Database["public"]['Enums']["tipo_lugar"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"direccion"?: string,"dueno_autoriza"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"horario"?: string,"id"?: string,"lat": number,"lng": number,"nombre": string,"propuesto_por"?: string | null,"revisado_el"?: string | null,"telefono"?: string,"tipo": Database["public"]['Enums']["tipo_lugar"]
+                  }
+                  Update: {
+                    "creado_en"?: string,"direccion"?: string,"dueno_autoriza"?: boolean,"estado"?: Database["public"]['Enums']["estado_publicacion"],"horario"?: string,"id"?: string,"lat"?: number,"lng"?: number,"nombre"?: string,"propuesto_por"?: string | null,"revisado_el"?: string | null,"telefono"?: string,"tipo"?: Database["public"]['Enums']["tipo_lugar"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lugares_propuesto_por_fkey"
+      columns: ["propuesto_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"perfiles": {
+                  Row: {
+                    "acepto_datos_en": string | null,"creado_en": string,"id": string,"nombre": string,"rol": Database["public"]['Enums']["rol_usuario"],"telefono": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "acepto_datos_en"?: string | null,"creado_en"?: string,"id": string,"nombre"?: string,"rol"?: Database["public"]['Enums']["rol_usuario"],"telefono"?: string
+                  }
+                  Update: {
+                    "acepto_datos_en"?: string | null,"creado_en"?: string,"id"?: string,"nombre"?: string,"rol"?: Database["public"]['Enums']["rol_usuario"],"telefono"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"reservas": {
+                  Row: {
+                    "contacto_nombre": string | null,"contacto_telefono": string | null,"creada_en": string,"estado": Database["public"]['Enums']["estado_reserva"],"id": string,"motivo": Database["public"]['Enums']["motivo_reserva"],"nota_directiva": string | null,"periodo": unknown,"revisada_en": string | null,"revisada_por": string | null,"usuario_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "contacto_nombre"?: string | null,"contacto_telefono"?: string | null,"creada_en"?: string,"estado"?: Database["public"]['Enums']["estado_reserva"],"id"?: string,"motivo": Database["public"]['Enums']["motivo_reserva"],"nota_directiva"?: string | null,"periodo": unknown,"revisada_en"?: string | null,"revisada_por"?: string | null,"usuario_id"?: string | null
+                  }
+                  Update: {
+                    "contacto_nombre"?: string | null,"contacto_telefono"?: string | null,"creada_en"?: string,"estado"?: Database["public"]['Enums']["estado_reserva"],"id"?: string,"motivo"?: Database["public"]['Enums']["motivo_reserva"],"nota_directiva"?: string | null,"periodo"?: unknown,"revisada_en"?: string | null,"revisada_por"?: string | null,"usuario_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reservas_revisada_por_fkey"
+      columns: ["revisada_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reservas_usuario_id_fkey"
+      columns: ["usuario_id"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "asignar_rol":
+{ Args: { "nuevo": Database["public"]['Enums']["rol_usuario"],"perfil": string }; Returns: undefined
+                           },
+"cancelar_reserva":
+{ Args: { "reserva": string }; Returns: undefined
+                           },
+"es_directiva":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"guardar_perfil":
+{ Args: { "acepta": boolean,"nuevo_nombre": string,"nuevo_telefono": string }; Returns: undefined
+                           },
+"horarios_ocupados":
+{ Args: { "desde": string,"hasta": string }; Returns: {
+              "es_mia": boolean,"estado": Database["public"]['Enums']["estado_reserva"],"fin": string,"inicio": string,"motivo": Database["public"]['Enums']["motivo_reserva"]
+            }[]
+                           },
+"hoy_local":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"perfil_completo":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           }
+          }
+          Enums: {
+            "categoria_aviso": "Servicios"|"Comunidad"|"Ventas","estado_publicacion": "pendiente"|"aprobado"|"rechazado"|"retirado","estado_reserva": "pendiente"|"aprobada"|"rechazada"|"cancelada","motivo_reserva": "Partido"|"Entreno"|"Torneo"|"Evento comunal"|"Mantenimiento","rol_usuario": "vecino"|"directiva","tipo_evento": "Partido"|"Actividad","tipo_lugar": "negocio"|"punto"
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        }
+}
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
+
+export const Constants = {
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
+          Enums: {
+            "categoria_aviso": ["Servicios", "Comunidad", "Ventas"],"estado_publicacion": ["pendiente", "aprobado", "rechazado", "retirado"],"estado_reserva": ["pendiente", "aprobada", "rechazada", "cancelada"],"motivo_reserva": ["Partido", "Entreno", "Torneo", "Evento comunal", "Mantenimiento"],"rol_usuario": ["vecino", "directiva"],"tipo_evento": ["Partido", "Actividad"],"tipo_lugar": ["negocio", "punto"]
+          }
+        }
+} as const

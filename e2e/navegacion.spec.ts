@@ -8,10 +8,10 @@ const paginas = [
   { nombre: "Inicio", ruta: "/", titulo: "Comunidad Conectada" },
 ];
 
-test("se navega entre las 5 secciones con el menú", async ({ page }) => {
+test("se navega entre las 5 secciones con el menú", async ({ page }, info) => {
   await page.goto("/");
   const menu = page.getByRole("navigation", { name: "Menú principal" });
-  await expect(menu.getByRole("link")).toHaveCount(5);
+  await expect(menu.getByRole("link")).toHaveCount(info.project.name === "telefono" ? 5 : 6);
 
   for (const { nombre, ruta, titulo } of paginas) {
     await menu.getByRole("link", { name: nombre }).click();
@@ -29,9 +29,9 @@ test("el menú está abajo en el teléfono y arriba en la computadora", async ({
 });
 
 test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
-  for (const { ruta } of paginas) {
+  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar"]) {
     await page.goto(ruta);
-    for (const enlace of await page.locator("nav a, main a, main button").all()) {
+    for (const enlace of await page.locator("nav a:visible, main a, main button, main input:visible").all()) {
       expect((await enlace.boundingBox())!.height).toBeGreaterThanOrEqual(52);
     }
   }
@@ -40,7 +40,7 @@ test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
 test("con la letra al 200 % nada se sale de la pantalla ni queda tapado", async ({ page }, info) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32 } });
-  for (const { ruta } of paginas) {
+  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar"]) {
     await page.goto(ruta);
     const medidas = await page.evaluate(() => ({
       letra: getComputedStyle(document.documentElement).fontSize,

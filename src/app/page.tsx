@@ -17,6 +17,14 @@ export default function PaginaInicio() {
           <p className="mt-1">Muy pronto verás aquí las horas libres de hoy, los avisos y los próximos eventos.</p>
         </Tarjeta>
         <Ayuda />
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))] gap-2.5">
+          <BotonEnlace href="/entrar" variante="secundario">
+            Mi cuenta
+          </BotonEnlace>
+          <BotonEnlace href="/directiva" variante="secundario">
+            Soy de la directiva
+          </BotonEnlace>
+        </div>
       </div>
     </>
   );
