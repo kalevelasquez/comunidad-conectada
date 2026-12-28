@@ -3,7 +3,7 @@ import { Menu } from "./menu";
 
 export function BarraSuperior() {
   return (
-    <header className="lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-4 lg:py-4.5">
+    <header className="print:hidden lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-4 lg:py-4.5">
       <div className="hidden items-center gap-3.5 lg:flex">
         <span className="grid size-13.5 place-items-center rounded-2xl bg-azul text-blanco">
           <Icono nombre="cancha" className="size-8" />

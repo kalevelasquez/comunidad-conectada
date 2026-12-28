@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { Boton } from "@/components/boton";
 import { Campo } from "@/components/campo";
@@ -16,6 +17,9 @@ export function FormularioPerfil({ nombre, telefono, yaAcepto, volver }: Props) 
     <form action={accion} noValidate className="grid gap-4">
       <h2 className="text-subtitulo">{yaAcepto ? "Tus datos" : "Completa tus datos"}</h2>
       <p>La directiva los usa para responderte cuando pides la cancha o propones algo. Nadie más los ve.</p>
+      <Link href="/privacidad" className="justify-self-start py-[0.8rem] underline underline-offset-4">
+        Cómo cuidamos tus datos
+      </Link>
       <input type="hidden" name="volver" value={volver} />
       <Campo
         name="nombre"

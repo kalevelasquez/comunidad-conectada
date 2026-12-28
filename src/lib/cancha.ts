@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { diasEntre, enElSalvador, esDia, instante, nombreDia, sumarDias, textoDia, textoHoras } from "./fechas";
+import { diasEntre, enElSalvador, esDia, instante, nombreDia, sumarDias, textoDia, textoHora, textoHoras } from "./fechas";
 import type { Database } from "./supabase/tipos";
 
 export const DIAS_VISIBLES = 6;
@@ -22,7 +22,7 @@ export type Franja = Database["public"]["Tables"]["franjas"]["Row"];
 type Ocupado = Database["public"]["Functions"]["horarios_ocupados"]["Returns"][number];
 
 export type EstadoHora = "libre" | "ocupada" | "en-revision" | "tuya" | "pasada";
-export type Hora = { franja: number; texto: string; estado: EstadoHora };
+export type Hora = { franja: number; inicio: string; texto: string; estado: EstadoHora };
 export type Dia = { dia: string; semana: string; numero: number; texto: string; horas: Hora[] };
 
 /** Grupo de días que se ve, y cuáles son el anterior y el siguiente. */
@@ -44,10 +44,35 @@ export function construirCalendario(dias: string[], franjas: Franja[], ocupados:
     texto: textoDia(dia),
     horas: franjas.map((franja) => ({
       franja: franja.id,
+      inicio: franja.inicio,
       texto: textoHoras(franja.inicio, franja.fin),
       estado: estadoHora(instante(dia, franja.inicio), instante(dia, franja.fin), ocupados, ahora),
     })),
   }));
+}
+
+/** «a las 12 del mediodía», «a la 1 de la tarde» */
+const aLas = (hora: string) => `${/^(01|13):/.test(hora) ? "a la" : "a las"} ${textoHora(hora)}`;
+
+/** Título y frase de Inicio. El primer día es hoy. */
+export function resumenDeHoy(dias: Dia[]): { titulo: string; texto: string } {
+  const [hoy, ...siguientes] = dias;
+  const [primera, ...otras] = hoy.horas.filter((h) => h.estado === "libre");
+  if (primera) {
+    const mas =
+      otras.length === 0 ? "" : otras.length === 1 ? ` También está libre de ${otras[0].texto}.` : ` Hay ${otras.length} horas libres más.`;
+    return { titulo: `Hoy hay cancha libre ${aLas(primera.inicio)}`, texto: `${hoy.texto}.${mas}` };
+  }
+  for (const [i, dia] of siguientes.entries()) {
+    const libre = dia.horas.find((h) => h.estado === "libre");
+    if (libre) {
+      return {
+        titulo: `${i === 0 ? "Mañana" : `El ${dia.semana.toLowerCase()}`} hay cancha libre ${aLas(libre.inicio)}`,
+        texto: `${dia.texto}. Hoy ya no quedan horas libres.`,
+      };
+    }
+  }
+  return { titulo: "Reserva la cancha", texto: "No quedan horas libres en los próximos días. Busca más adelante." };
 }
 
 function estadoHora(inicio: Date, fin: Date, ocupados: Ocupado[], ahora: Date): EstadoHora {

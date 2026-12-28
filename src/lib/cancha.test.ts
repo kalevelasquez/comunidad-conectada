@@ -1,7 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
 import {
-  construirCalendario, elegirDias, escribirPeriodo, esquemaSolicitud, leerPeriodo, textoPeriodo, type Franja,
-} from "./cancha";
+  construirCalendario, elegirDias, escribirPeriodo, esquemaSolicitud, leerPeriodo, textoPeriodo, type Franja, resumenDeHoy } from "./cancha";
 import { enElSalvador, esDia, instante, sumarDias, textoDia, textoHora, textoHoras, textoRango } from "./fechas";
 
 const zonaOriginal = process.env.TZ;
@@ -84,6 +83,26 @@ describe("elegirDias", () => {
     const final = elegirDias(hoy, "2030-01-01");
     expect(final.siguiente).toBeNull();
     expect(final.dias.at(-1)).toBe(sumarDias(hoy, 59));
+  });
+});
+
+describe("resumenDeHoy", () => {
+  const dia = (d: string, ...libres: string[]) => {
+    const franjas = [{ id: 1, inicio: "12:00:00", fin: "13:00:00" }, { id: 2, inicio: "13:00:00", fin: "14:00:00" }, { id: 3, inicio: "16:00:00", fin: "18:00:00" }];
+    const ocupados = franjas.filter((f) => !libres.includes(f.inicio.slice(0, 2)));
+    return construirCalendario([d], franjas, ocupados.map((f) => ({ inicio: instante(d, f.inicio).toISOString(), fin: instante(d, f.fin).toISOString(), estado: "aprobada" as const, motivo: "Partido" as const, es_mia: false })), instante("2027-02-20", "08:00"))[0];
+  };
+  it("dice la primera hora libre de hoy", () => {
+    expect(resumenDeHoy([dia("2027-02-20", "12", "16")])).toEqual({
+      titulo: "Hoy hay cancha libre a las 12 del mediodía",
+      texto: "Sábado 20 de febrero. También está libre de 4 a 6 de la tarde.",
+    });
+    expect(resumenDeHoy([dia("2027-02-20", "13")])).toEqual({ titulo: "Hoy hay cancha libre a la 1 de la tarde", texto: "Sábado 20 de febrero." });
+  });
+  it("si hoy no hay, busca el siguiente día", () => {
+    expect(resumenDeHoy([dia("2027-02-20"), dia("2027-02-21", "16")]).titulo).toBe("Mañana hay cancha libre a las 4 de la tarde");
+    expect(resumenDeHoy([dia("2027-02-20"), dia("2027-02-21"), dia("2027-02-22", "16")]).titulo).toBe("El lunes hay cancha libre a las 4 de la tarde");
+    expect(resumenDeHoy([dia("2027-02-20")]).titulo).toBe("Reserva la cancha");
   });
 });
 

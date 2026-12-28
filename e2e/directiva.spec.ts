@@ -163,7 +163,7 @@ test("agrega, cambia y borra un horario, sin dejar que se crucen", async ({ page
 test("con la letra al 200 % el panel cabe en la pantalla", async ({ page }) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32 } });
-  for (const ruta of ["/directiva", "/directiva/registrar", "/directiva/mantenimiento", "/directiva/horarios", "/directiva/avisos", "/directiva/avisos/nuevo", "/directiva/eventos", "/directiva/eventos/nuevo", "/directiva/personas", "/directiva/lugares", "/directiva/lugares/nuevo"]) {
+  for (const ruta of ["/directiva", "/directiva/registrar", "/directiva/mantenimiento", "/directiva/horarios", "/directiva/avisos", "/directiva/avisos/nuevo", "/directiva/eventos", "/directiva/eventos/nuevo", "/directiva/personas", "/directiva/lugares", "/directiva/lugares/nuevo", "/directiva/reporte", "/directiva/imprimir"]) {
     await page.goto(ruta);
     await expect(page.locator("main button:visible").first()).toBeVisible();
     await expect(page.getByText(/^(Buscando|Un momento)/)).toHaveCount(0);

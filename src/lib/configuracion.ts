@@ -22,3 +22,9 @@ export const mosaicos = {
   atribucion: '© <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>',
   zoomMaximo: 19,
 };
+
+/**
+ * Día en que la directiva aprobó el aviso de privacidad (/privacidad), por ejemplo "2027-02-20".
+ * Mientras sea null, la página dice que es un borrador.
+ */
+export const privacidadAprobadaEl: string | null = null;

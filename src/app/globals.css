@@ -111,3 +111,18 @@
 .mapa .leaflet-marker-icon {
   display: grid;
 }
+
+/* Calendario para imprimir: solo sale la hoja, acostada. */
+@page apaisada {
+  size: letter landscape;
+  margin: 12mm;
+}
+@media print {
+  /* En toda la página y no solo en la hoja: cambiar a mitad agrega páginas en blanco. */
+  html:has(.hoja) {
+    page: apaisada;
+  }
+  body {
+    background: var(--color-blanco);
+  }
+}

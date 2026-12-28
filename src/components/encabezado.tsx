@@ -13,7 +13,7 @@ type Props = {
 export function Encabezado({ titulo, descripcion, tono = "azul", esquina, children }: Props) {
   return (
     <div
-      className={`sobre-oscuro relative overflow-hidden rounded-b-encabezado px-[22px] py-6.5 text-blanco lg:rounded-encabezado lg:px-10 lg:py-8 ${
+      className={`sobre-oscuro relative print:hidden overflow-hidden rounded-b-encabezado px-[22px] py-6.5 text-blanco lg:rounded-encabezado lg:px-10 lg:py-8 ${
         tono === "azul" ? "bg-azul" : "bg-noche"
       }`}
     >

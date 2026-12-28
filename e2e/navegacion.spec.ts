@@ -5,7 +5,7 @@ const paginas = [
   { nombre: "Mapa", ruta: "/mapa", titulo: "Mapa de la comunidad" },
   { nombre: "Avisos", ruta: "/avisos", titulo: "Avisos" },
   { nombre: "Eventos", ruta: "/eventos", titulo: "Partidos y eventos" },
-  { nombre: "Inicio", ruta: "/", titulo: "Comunidad Conectada" },
+  { nombre: "Inicio", ruta: "/", titulo: /cancha/ },
 ];
 
 test("se navega entre las 5 secciones con el menú", async ({ page }, info) => {
@@ -29,7 +29,7 @@ test("el menú está abajo en el teléfono y arriba en la computadora", async ({
 });
 
 test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
-  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer"]) {
+  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer", "/instalar", "/privacidad"]) {
     await page.goto(ruta);
     for (const enlace of await page.locator("nav a:visible, main a:not(.leaflet-control-attribution a):visible, main button:visible, main label:has(input):visible, main input:not([type=radio]):visible").all()) {
       expect((await enlace.boundingBox())!.height).toBeGreaterThanOrEqual(52);
@@ -40,7 +40,7 @@ test("todo lo que se toca mide 52 px de alto o más", async ({ page }) => {
 test("con la letra al 200 % nada se sale de la pantalla ni queda tapado", async ({ page }, info) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32 } });
-  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer"]) {
+  for (const ruta of [...paginas.map((p) => p.ruta), "/entrar", "/avisos/proponer", "/mapa/proponer", "/instalar", "/privacidad"]) {
     await page.goto(ruta);
     // Primero deben llegar los datos: si no, se mide una página casi vacía.
     await expect(page.getByText(/^(Buscando|Un momento)/)).toHaveCount(0);

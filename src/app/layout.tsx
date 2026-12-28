@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Lexend } from "next/font/google";
+import { Aplicacion } from "@/components/aplicacion";
 import { BarraSuperior } from "@/components/barra-superior";
 import "./globals.css";
 
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     default: "Comunidad Conectada",
     template: "%s | Comunidad Conectada",
   },
+  appleWebApp: { title: "Comunidad" },
   description:
     "Reserva de la cancha, avisos, eventos y mapa de Parcelación California, La Libertad, El Salvador.",
 };
@@ -42,9 +44,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido
         </a>
         <div className="mx-auto flex max-w-[80rem] flex-col lg:px-[3.2rem]">
+          <Aplicacion />
           <BarraSuperior />
           {/* El espacio de abajo evita que el menú del teléfono tape el final. */}
-          <main id="contenido" tabIndex={-1} className="pb-32 outline-none lg:pb-12">
+          <main id="contenido" tabIndex={-1} className="pb-32 outline-none lg:pb-12 print:pb-0">
             {children}
           </main>
         </div>

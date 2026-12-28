@@ -16,7 +16,7 @@ export function PaginaPanel({ ruta, titulo, descripcion, angosto, children }: Pr
         <Suspense fallback={<Tarjeta>Un momento…</Tarjeta>}>
           <SoloDirectiva ruta={ruta}>{children}</SoloDirectiva>
         </Suspense>
-        <BotonEnlace href="/directiva" variante="secundario" className={angosto ? "" : "lg:justify-self-start"}>
+        <BotonEnlace href="/directiva" variante="secundario" className={`print:hidden ${angosto ? "" : "lg:justify-self-start"}`}>
           Volver al panel
         </BotonEnlace>
       </div>

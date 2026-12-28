@@ -145,6 +145,12 @@ async function Panel({ searchParams }: Pick<PageProps<"/directiva">, "searchPara
           <BotonEnlace href="/directiva/horarios" variante="secundario">
             Cambiar los horarios
           </BotonEnlace>
+          <BotonEnlace href="/directiva/imprimir" variante="secundario">
+            Imprimir el calendario
+          </BotonEnlace>
+          <BotonEnlace href="/directiva/reporte" variante="secundario">
+            Reporte del mes
+          </BotonEnlace>
           <BotonEnlace href="/directiva/avisos" variante="secundario">
             Administrar avisos
           </BotonEnlace>
