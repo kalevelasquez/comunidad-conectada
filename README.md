@@ -76,3 +76,6 @@ npm run test:e2e   # necesita Supabase local encendido y Google Chrome
 
 ## Seguridad
 Los permisos viven en la base de datos, no en la pantalla. Nunca uses la clave secreta de Supabase en la aplicación, ni subas a GitHub `.env.local` o una copia de seguridad.
+
+## Licencia
+[MIT](LICENSE), de Cristina Tobar. Puedes usar, copiar y adaptar este proyecto si conservas el aviso de autoría.
