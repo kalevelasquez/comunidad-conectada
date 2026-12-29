@@ -18,6 +18,11 @@ export function CambiarDias({ ruta, primero, ultimo, anterior, siguiente }: Prop
             Días siguientes
           </BotonEnlace>
         ) : null}
+        {anterior ? (
+          <BotonEnlace href={ruta} scroll={false} variante="secundario" className="col-span-full lg:col-auto">
+            Volver a hoy
+          </BotonEnlace>
+        ) : null}
       </div>
     </nav>
   );

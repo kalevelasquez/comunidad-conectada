@@ -12,6 +12,7 @@ test("pregunta una vez si quiere correos y se cambia en «Mi cuenta»", async ({
   await page.getByLabel("Tu teléfono").fill("75550101");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Guardar mis datos" }).click();
+  await expect(page.getByText("Listo, guardamos tus datos.")).toBeVisible();
 
   await page.goto("/notificaciones");
   await expect(page.getByRole("heading", { name: "¿Quieres recibir los avisos por correo?" })).toBeVisible();

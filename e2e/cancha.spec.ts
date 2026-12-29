@@ -160,6 +160,8 @@ test("se avanza de 6 en 6 días hasta el límite de 60", async ({ page }) => {
   await page.goto("/cancha");
   const cambiar = page.getByRole("navigation", { name: "Cambiar de días" }).filter({ visible: true });
   await expect(cambiar.getByRole("link", { name: "Días anteriores" })).toHaveCount(0);
+  await expect(cambiar.getByRole("link", { name: "Volver a hoy" })).toHaveCount(0);
+  const estaSemana = await cambiar.getByRole("paragraph").innerText();
   await cambiar.getByRole("link", { name: "Días siguientes" }).click();
   await expect(page).toHaveURL(`/cancha?desde=${enDias(6)}`);
   await expect(cambiar.getByRole("link", { name: "Días anteriores" })).toBeVisible();
@@ -167,6 +169,12 @@ test("se avanza de 6 en 6 días hasta el límite de 60", async ({ page }) => {
   await page.goto(`/cancha?desde=${enDias(300)}`);
   await expect(cambiar.getByRole("link", { name: "Días anteriores" })).toBeVisible();
   await expect(cambiar.getByRole("link", { name: "Días siguientes" })).toHaveCount(0);
+
+  // Desde cualquier fecha, un toque lleva a la semana actual.
+  await cambiar.getByRole("link", { name: "Volver a hoy" }).click();
+  await expect(page).toHaveURL("/cancha");
+  await expect(cambiar.getByRole("paragraph")).toHaveText(estaSemana);
+  await expect(cambiar.getByRole("link", { name: "Volver a hoy" })).toHaveCount(0);
 });
 
 test("/mis-solicitudes pide entrar", async ({ page }) => {
