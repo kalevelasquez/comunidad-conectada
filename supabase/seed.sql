@@ -39,12 +39,13 @@ insert into eventos (tipo, titulo, inicio, lugar) values
   ('Actividad', 'Jornada de ejemplo', (hoy_local() + 7 + time '07:00') at time zone 'America/El_Salvador', 'Entrada principal');
 
 -- Lugares inventados, con coordenadas de prueba: no son de la comunidad real.
-insert into lugares (propuesto_por, tipo, nombre, direccion, horario, telefono, lat, lng, dueno_autoriza, estado, revisado_el) values
+-- Cada uno con su hora: el mapa los numera por orden de llegada y las pruebas revisan ese número.
+insert into lugares (propuesto_por, tipo, nombre, direccion, horario, telefono, lat, lng, dueno_autoriza, estado, revisado_el, creado_en) values
   ('00000000-0000-4000-8000-000000000001', 'punto', 'Cancha de ejemplo', 'Avenida de ejemplo', 'De 6 de la mañana a 6 de la tarde', '',
-   13.7000, -89.4000, false, 'aprobado', hoy_local()),
+   13.7000, -89.4000, false, 'aprobado', hoy_local(), now() - interval '4 minutes'),
   ('00000000-0000-4000-8000-000000000001', 'punto', 'Parada de ejemplo', 'Junto a la entrada', '', '',
-   13.6985, -89.3990, false, 'aprobado', hoy_local()),
+   13.6985, -89.3990, false, 'aprobado', hoy_local(), now() - interval '3 minutes'),
   ('00000000-0000-4000-8000-000000000002', 'negocio', 'Tienda de ejemplo', 'Calle de ejemplo', 'De 7 de la mañana a 8 de la noche', '7555 0102',
-   13.7008, -89.3985, true, 'aprobado', hoy_local()),
+   13.7008, -89.3985, true, 'aprobado', hoy_local(), now() - interval '2 minutes'),
   ('00000000-0000-4000-8000-000000000002', 'negocio', 'Taller de ejemplo', 'Calle de ejemplo', '', '',
-   13.7012, -89.4010, true, 'pendiente', null);
+   13.7012, -89.4010, true, 'pendiente', null, now() - interval '1 minute');
