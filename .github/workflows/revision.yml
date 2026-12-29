@@ -1,0 +1,55 @@
+# Revisa cada cambio antes de que llegue a los vecinos. Usa un Supabase temporal: nunca toca el proyecto real.
+name: Revisión
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: revision-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Si cambias el «name» de un trabajo, cámbialo también en la protección de «main».
+jobs:
+  codigo:
+    name: Código
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  recorridos:
+    name: Base de datos y recorridos
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.6.0
+      - run: npm ci
+      # Una base vacía: también comprueba que todas las migraciones se aplican en orden.
+      - run: supabase start -x studio,postgres-meta,logflare,vector,imgproxy,realtime,storage-api,edge-runtime,supavisor
+      - run: supabase test db supabase/tests
+      # Compila la aplicación y la recorre en Google Chrome.
+      - run: npm run test:e2e -- --reporter=list,github

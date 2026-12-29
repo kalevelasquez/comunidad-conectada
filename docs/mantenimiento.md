@@ -18,6 +18,18 @@ Para la persona encargada de la parte técnica. El uso diario está en `manual.m
 
 Después, prueba en un Android y en un iPhone: entrar, pedir la cancha, instalar y abrir los avisos sin internet.
 
+## Revisión automática de los cambios
+GitHub revisa cada cambio con `.github/workflows/revision.yml`: estilo, tipos, pruebas, migraciones desde cero y recorridos en Chrome. Usa una base temporal y no necesita ninguna clave.
+
+**La revisión sola no detiene nada.** Supabase y Vercel publican apenas algo llega a `main`, sin esperarla. Por eso `main` debe estar protegida: en GitHub, Settings > Branches, una regla para `main` que pida un pull request y exija «Código» y «Base de datos y recorridos», también a los administradores.
+
+Con la regla activa, un cambio se publica así:
+1. Crea una rama y súbela: `git switch -c mi-cambio`, y después `git push -u origin mi-cambio`.
+2. Abre un pull request en GitHub y espera las dos marcas verdes.
+3. Toca «Merge». Ahí se publica.
+
+Si sale una marca roja, ábrela: el error está al final del paso que falló. No quites la regla para poder publicar.
+
 ## Activar los correos de avisos
 Es aparte del código para entrar. Sin esto, la aplicación funciona igual y los correos se quedan en la cola. Usa el mismo dominio verificado en Resend.
 
